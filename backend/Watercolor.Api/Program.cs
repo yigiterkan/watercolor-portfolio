@@ -12,6 +12,7 @@ using Watercolor.Api.Data;
 using Watercolor.Api.Hubs;
 using Watercolor.Api.Models;
 using Watercolor.Api.Payments;
+using Watercolor.Api.Pigments;
 using Watercolor.Api.Services;
 using Watercolor.Api.Storage;
 
@@ -45,6 +46,7 @@ builder.Services.AddScoped<OrderCancellation>();
 builder.Services.Configure<PaymentOptions>(builder.Configuration.GetSection("Payments"));
 builder.Services.Configure<IyzicoOptions>(builder.Configuration.GetSection("Iyzico"));
 builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<PigmentImporter>();
 builder.Services.AddHostedService<PaymentExpiryService>();
 
 // iyzico anahtarları yoksa geliştirme ortamında test ödeme sayfası kullanılır; canlıda asla.
@@ -109,6 +111,16 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+// Pigment verisini aktarmak için: dotnet run -- import-pigments [klasör]
+if (args.Length > 0 && args[0] == "import-pigments")
+{
+    var directory = args.Length > 1 ? args[1] : Path.Combine(app.Environment.ContentRootPath, "..", "..", "data", "pigments");
+    using var scope = app.Services.CreateScope();
+    var result = await scope.ServiceProvider.GetRequiredService<PigmentImporter>().ImportAsync(Path.GetFullPath(directory));
+    Console.WriteLine($"Pigment verisi aktarıldı: {result}");
+    return;
+}
 
 if (app.Services.GetRequiredService<IPaymentGateway>() is FakePaymentGateway)
     app.Logger.LogWarning("iyzico anahtarları tanımlı değil: TEST ödeme sayfası kullanılıyor, gerçek ödeme alınmaz.");

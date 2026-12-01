@@ -10,6 +10,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<ArtworkVariant> ArtworkVariants => Set<ArtworkVariant>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<Brand> Brands => Set<Brand>();
+    public DbSet<Paint> Paints => Set<Paint>();
+    public DbSet<Pigment> Pigments => Set<Pigment>();
+    public DbSet<PaintPigment> PaintPigments => Set<PaintPigment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -82,6 +86,41 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
                 .OnDelete(DeleteBehavior.Restrict);
 
             item.HasIndex(i => new { i.OrderId, i.VariantId }).IsUnique();
+        });
+
+        modelBuilder.Entity<Brand>(brand =>
+        {
+            brand.Property(b => b.Name).HasMaxLength(100);
+            brand.Property(b => b.Slug).HasMaxLength(100);
+            brand.HasIndex(b => b.Slug).IsUnique();
+        });
+
+        modelBuilder.Entity<Paint>(paint =>
+        {
+            paint.Property(p => p.LineName).HasMaxLength(100);
+            paint.Property(p => p.Code).HasMaxLength(100);
+            paint.Property(p => p.Name).HasMaxLength(200);
+            paint.Property(p => p.SourceUrl).HasMaxLength(500);
+            paint.Property(p => p.OtherColorants).HasMaxLength(500);
+            paint.HasIndex(p => new { p.BrandId, p.LineName, p.Code }).IsUnique();
+            paint.HasOne(p => p.Brand).WithMany(b => b.Paints).HasForeignKey(p => p.BrandId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Pigment>(pigment =>
+        {
+            pigment.Property(p => p.Code).HasMaxLength(20);
+            pigment.Property(p => p.Slug).HasMaxLength(20);
+            pigment.Property(p => p.NameEn).HasMaxLength(200);
+            pigment.HasIndex(p => p.Code).IsUnique();
+            pigment.HasIndex(p => p.Slug).IsUnique();
+        });
+
+        modelBuilder.Entity<PaintPigment>(link =>
+        {
+            link.HasKey(l => new { l.PaintId, l.PigmentId });
+            link.HasOne(l => l.Paint).WithMany(p => p.Pigments).HasForeignKey(l => l.PaintId).OnDelete(DeleteBehavior.Cascade);
+            // Bir boyada kullanılan pigment silinemez.
+            link.HasOne(l => l.Pigment).WithMany(p => p.Paints).HasForeignKey(l => l.PigmentId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

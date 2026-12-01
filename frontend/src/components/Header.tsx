@@ -95,6 +95,7 @@ function Header() {
   }
 
   const pageLinks = [
+    { label: 'Pigment Rehberi', to: '/pigments' },
     ...(user ? [{ label: 'Siparişlerim', to: '/orders' }] : []),
     ...(isAdmin ? [{ label: 'Yönetim', to: '/admin' }] : []),
   ]

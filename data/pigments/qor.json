@@ -1,0 +1,648 @@
+{
+  "brand": "QoR (Golden)",
+  "slug": "qor",
+  "line": "QoR Modern Watercolors",
+  "sourceUrl": "https://assets.goldenartistcolors.com/v4/linked-files/5009-pigid-web-rev011624.pdf",
+  "checkedAt": "2026-12-01",
+  "notes": [
+    "Kaynak: Golden Artist Colors QoR pigment bilgi PDF'i (REV 01/24).",
+    "Ürün numaraları PDF'te satırlarla hizalı olmadığı için kod renk adından üretildi.",
+    "\"effect\": true = kaynakta mika belirtilmemiş sim renk (proje sınıflandırması); rehbere alınmaz."
+  ],
+  "paints": [
+    {
+      "code": "ardoise-gray",
+      "name": "Ardoise Gray",
+      "pigments": [
+        "PBk19"
+      ]
+    },
+    {
+      "code": "aureolin-modern",
+      "name": "Aureolin Modern",
+      "pigments": [
+        "PW6",
+        "PY150"
+      ]
+    },
+    {
+      "code": "benzimidazolone-burnt-orange",
+      "name": "Benzimidazolone Burnt Orange",
+      "pigments": [
+        "PBr25"
+      ]
+    },
+    {
+      "code": "benzimidazolone-yellow",
+      "name": "Benzimidazolone Yellow",
+      "pigments": [
+        "PY154"
+      ]
+    },
+    {
+      "code": "bismuth-vanadate-yellow",
+      "name": "Bismuth Vanadate Yellow",
+      "pigments": [
+        "PY184"
+      ]
+    },
+    {
+      "code": "bohemian-green-earth",
+      "name": "Bohemian Green Earth",
+      "pigments": [
+        "PY42",
+        "PBk7",
+        "PR101",
+        "PG7"
+      ]
+    },
+    {
+      "code": "brown-umber-natural",
+      "name": "Brown Umber (Natural)",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "burnt-sienna-natural",
+      "name": "Burnt Sienna (Natural)",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "burnt-umber-natural",
+      "name": "Burnt Umber (Natural)",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "cadmium-orange",
+      "name": "Cadmium Orange",
+      "pigments": [
+        "PO20"
+      ]
+    },
+    {
+      "code": "cadmium-purple",
+      "name": "Cadmium Purple",
+      "pigments": [
+        "PR108"
+      ]
+    },
+    {
+      "code": "cadmium-red-deep",
+      "name": "Cadmium Red Deep",
+      "pigments": [
+        "PR108"
+      ]
+    },
+    {
+      "code": "cadmium-red-light",
+      "name": "Cadmium Red Light",
+      "pigments": [
+        "PR108"
+      ]
+    },
+    {
+      "code": "cadmium-red-medium",
+      "name": "Cadmium Red Medium",
+      "pigments": [
+        "PR108"
+      ]
+    },
+    {
+      "code": "cadmium-yellow-deep",
+      "name": "Cadmium Yellow Deep",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "cadmium-yellow-light",
+      "name": "Cadmium Yellow Light",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "cadmium-yellow-medium",
+      "name": "Cadmium Yellow Medium",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "cadmium-yellow-primrose",
+      "name": "Cadmium Yellow Primrose",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "carbon-black",
+      "name": "Carbon Black",
+      "pigments": [
+        "PBk7"
+      ]
+    },
+    {
+      "code": "cerulean-blue-chromium",
+      "name": "Cerulean Blue, Chromium",
+      "pigments": [
+        "PB36"
+      ]
+    },
+    {
+      "code": "chinese-white",
+      "name": "Chinese White",
+      "pigments": [
+        "PW4"
+      ]
+    },
+    {
+      "code": "chromium-oxide-green",
+      "name": "Chromium Oxide Green",
+      "pigments": [
+        "PG17"
+      ]
+    },
+    {
+      "code": "cobalt-blue",
+      "name": "Cobalt Blue",
+      "pigments": [
+        "PB28"
+      ]
+    },
+    {
+      "code": "cobalt-green",
+      "name": "Cobalt Green",
+      "pigments": [
+        "PG26"
+      ]
+    },
+    {
+      "code": "cobalt-teal",
+      "name": "Cobalt Teal",
+      "pigments": [
+        "PG50"
+      ]
+    },
+    {
+      "code": "cobalt-turquoise",
+      "name": "Cobalt Turquoise",
+      "pigments": [
+        "PB36"
+      ]
+    },
+    {
+      "code": "diarylide-yellow",
+      "name": "Diarylide Yellow",
+      "pigments": [
+        "PY83"
+      ]
+    },
+    {
+      "code": "dioxazine-purple",
+      "name": "Dioxazine Purple",
+      "pigments": [
+        "PV23"
+      ]
+    },
+    {
+      "code": "disazo-scarlet",
+      "name": "Disazo Scarlet",
+      "pigments": [
+        "PR242"
+      ]
+    },
+    {
+      "code": "french-cerulean-blue",
+      "name": "French Cerulean Blue",
+      "pigments": [
+        "PB36"
+      ]
+    },
+    {
+      "code": "green-gold",
+      "name": "Green Gold",
+      "pigments": [
+        "PY129"
+      ]
+    },
+    {
+      "code": "hansa-yellow-light",
+      "name": "Hansa Yellow Light",
+      "pigments": [
+        "PY3"
+      ]
+    },
+    {
+      "code": "hookers-green",
+      "name": "Hookers Green",
+      "pigments": [
+        "PY150",
+        "PB60",
+        "PR122"
+      ]
+    },
+    {
+      "code": "indanthrone-blue",
+      "name": "Indanthrone Blue",
+      "pigments": [
+        "PB60"
+      ]
+    },
+    {
+      "code": "india-yellow",
+      "name": "India Yellow",
+      "pigments": [
+        "PY154",
+        "PY150",
+        "PR206"
+      ]
+    },
+    {
+      "code": "indigo",
+      "name": "Indigo",
+      "pigments": [
+        "PB15:3",
+        "PBk7",
+        "PV19"
+      ]
+    },
+    {
+      "code": "iridescent-silver-fine",
+      "name": "Iridescent Silver (Fine)",
+      "pigments": [
+        "PBk7"
+      ],
+      "effect": true
+    },
+    {
+      "code": "isoindolinone-yellow",
+      "name": "Isoindolinone Yellow",
+      "pigments": [
+        "PY110"
+      ]
+    },
+    {
+      "code": "ivory-black",
+      "name": "Ivory Black",
+      "pigments": [
+        "PBk9"
+      ]
+    },
+    {
+      "code": "manganese-blue",
+      "name": "Manganese Blue",
+      "pigments": [
+        "PB15:3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "naples-yellow",
+      "name": "Naples Yellow",
+      "pigments": [
+        "PBr24",
+        "PW4",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "naples-yellow-deep",
+      "name": "Naples Yellow Deep",
+      "pigments": [
+        "PBr24"
+      ]
+    },
+    {
+      "code": "neutral-tint",
+      "name": "Neutral Tint",
+      "pigments": [
+        "PY42",
+        "PR122",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "nickel-azo-yellow",
+      "name": "Nickel Azo Yellow",
+      "pigments": [
+        "PY150"
+      ]
+    },
+    {
+      "code": "nickel-yellow",
+      "name": "Nickel Yellow",
+      "pigments": [
+        "PY53"
+      ]
+    },
+    {
+      "code": "olive-green",
+      "name": "Olive Green",
+      "pigments": [
+        "PR101",
+        "PY184",
+        "PG7"
+      ]
+    },
+    {
+      "code": "paynes-gray",
+      "name": "Payne’s Gray",
+      "pigments": [
+        "PBk7",
+        "PB15:3",
+        "PV19"
+      ]
+    },
+    {
+      "code": "paynes-gray-violet",
+      "name": "Payne’s Gray (Violet)",
+      "pigments": [
+        "PV29",
+        "PBk7",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "permanent-alizarin-crimson",
+      "name": "Permanent Alizarin Crimson",
+      "pigments": [
+        "PR177"
+      ]
+    },
+    {
+      "code": "permanent-gamboge",
+      "name": "Permanent Gamboge",
+      "pigments": [
+        "PY150",
+        "PY42",
+        "PV19"
+      ]
+    },
+    {
+      "code": "permanent-green-light",
+      "name": "Permanent Green Light",
+      "pigments": [
+        "PY3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "permanent-scarlet",
+      "name": "Permanent Scarlet",
+      "pigments": [
+        "PR168"
+      ]
+    },
+    {
+      "code": "perylene-crimson",
+      "name": "Perylene Crimson",
+      "pigments": [
+        "PR179"
+      ]
+    },
+    {
+      "code": "perylene-violet",
+      "name": "Perylene Violet",
+      "pigments": [
+        "PR29"
+      ]
+    },
+    {
+      "code": "phthalo-blue-green-shade",
+      "name": "Phthalo Blue (Green Shade)",
+      "pigments": [
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "phthalo-blue-red-shade",
+      "name": "Phthalo Blue (Red Shade)",
+      "pigments": [
+        "PB15:0"
+      ]
+    },
+    {
+      "code": "phthalo-green-blue-shade",
+      "name": "Phthalo Green (Blue Shade)",
+      "pigments": [
+        "PG7"
+      ]
+    },
+    {
+      "code": "phthalo-turquoise",
+      "name": "Phthalo Turquoise",
+      "pigments": [
+        "PG7",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "prussian-blue",
+      "name": "Prussian Blue",
+      "pigments": [
+        "PB27"
+      ]
+    },
+    {
+      "code": "pyrrole-orange",
+      "name": "Pyrrole Orange",
+      "pigments": [
+        "PO73"
+      ]
+    },
+    {
+      "code": "pyrrole-red-deep",
+      "name": "Pyrrole Red Deep",
+      "pigments": [
+        "PR264"
+      ]
+    },
+    {
+      "code": "pyrrole-red-light",
+      "name": "Pyrrole Red Light",
+      "pigments": [
+        "PR255"
+      ]
+    },
+    {
+      "code": "pyrrole-red-medium",
+      "name": "Pyrrole Red Medium",
+      "pigments": [
+        "PR254"
+      ]
+    },
+    {
+      "code": "quinacridone-crimson",
+      "name": "Quinacridone Crimson",
+      "pigments": [
+        "PR122",
+        "PR206"
+      ]
+    },
+    {
+      "code": "quinacridone-magenta",
+      "name": "Quinacridone Magenta",
+      "pigments": [
+        "PR122"
+      ]
+    },
+    {
+      "code": "quinacridone-red",
+      "name": "Quinacridone Red",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "quinacridone-violet",
+      "name": "Quinacridone Violet",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "raw-sienna-natural",
+      "name": "Raw Sienna (Natural)",
+      "pigments": [
+        "PY43"
+      ]
+    },
+    {
+      "code": "raw-umber-natural",
+      "name": "Raw Umber (Natural)",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "sap-green",
+      "name": "Sap Green",
+      "pigments": [
+        "PR101",
+        "PY150",
+        "PG36"
+      ]
+    },
+    {
+      "code": "sepia",
+      "name": "Sepia",
+      "pigments": [
+        "PR101",
+        "PY150",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "terre-verte",
+      "name": "Terre Verte",
+      "pigments": [
+        "PG23"
+      ]
+    },
+    {
+      "code": "titan-buff",
+      "name": "Titan Buff",
+      "pigments": [
+        "PW6:1"
+      ]
+    },
+    {
+      "code": "titanium-white",
+      "name": "Titanium White",
+      "pigments": [
+        "PW6"
+      ]
+    },
+    {
+      "code": "transparent-brown-oxide",
+      "name": "Transparent Brown Oxide",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "transparent-pyrrole-orange",
+      "name": "Transparent Pyrrole Orange",
+      "pigments": [
+        "PO71"
+      ]
+    },
+    {
+      "code": "transparent-red-oxide",
+      "name": "Transparent Red Oxide",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "transparent-yellow-oxide",
+      "name": "Transparent Yellow Oxide",
+      "pigments": [
+        "PY42"
+      ]
+    },
+    {
+      "code": "ultramarine-blue",
+      "name": "Ultramarine Blue",
+      "pigments": [
+        "PB29"
+      ]
+    },
+    {
+      "code": "ultramarine-blue-violet",
+      "name": "Ultramarine Blue Violet",
+      "pigments": [
+        "PV15",
+        "PB29"
+      ]
+    },
+    {
+      "code": "ultramarine-pink-dark",
+      "name": "Ultramarine Pink Dark",
+      "pigments": [
+        "PV15"
+      ]
+    },
+    {
+      "code": "ultramarine-violet",
+      "name": "Ultramarine Violet",
+      "pigments": [
+        "PV15"
+      ]
+    },
+    {
+      "code": "van-dyke-brown",
+      "name": "Van Dyke Brown",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "venetian-red",
+      "name": "Venetian Red",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "viridian-green",
+      "name": "Viridian Green",
+      "pigments": [
+        "PG18"
+      ]
+    },
+    {
+      "code": "yellow-ochre-natural",
+      "name": "Yellow Ochre (Natural)",
+      "pigments": [
+        "PY43"
+      ]
+    }
+  ]
+}

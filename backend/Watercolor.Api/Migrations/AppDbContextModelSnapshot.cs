@@ -302,6 +302,32 @@ namespace Watercolor.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Watercolor.Api.Models.Brand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("Brands");
+                });
+
             modelBuilder.Entity("Watercolor.Api.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -407,6 +433,103 @@ namespace Watercolor.Api.Migrations
                     b.ToTable("OrderItems");
                 });
 
+            modelBuilder.Entity("Watercolor.Api.Models.Paint", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BrandId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("CheckedAt")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsDiscontinued")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LineName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("OtherColorants")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("SourceUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BrandId", "LineName", "Code")
+                        .IsUnique();
+
+                    b.ToTable("Paints");
+                });
+
+            modelBuilder.Entity("Watercolor.Api.Models.PaintPigment", b =>
+                {
+                    b.Property<int>("PaintId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PigmentId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("PaintId", "PigmentId");
+
+                    b.HasIndex("PigmentId");
+
+                    b.ToTable("PaintPigments");
+                });
+
+            modelBuilder.Entity("Watercolor.Api.Models.Pigment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("NameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("Pigments");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -499,6 +622,36 @@ namespace Watercolor.Api.Migrations
                     b.Navigation("Variant");
                 });
 
+            modelBuilder.Entity("Watercolor.Api.Models.Paint", b =>
+                {
+                    b.HasOne("Watercolor.Api.Models.Brand", "Brand")
+                        .WithMany("Paints")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Brand");
+                });
+
+            modelBuilder.Entity("Watercolor.Api.Models.PaintPigment", b =>
+                {
+                    b.HasOne("Watercolor.Api.Models.Paint", "Paint")
+                        .WithMany("Pigments")
+                        .HasForeignKey("PaintId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Watercolor.Api.Models.Pigment", "Pigment")
+                        .WithMany("Paints")
+                        .HasForeignKey("PigmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Paint");
+
+                    b.Navigation("Pigment");
+                });
+
             modelBuilder.Entity("Watercolor.Api.Models.AppUser", b =>
                 {
                     b.Navigation("Orders");
@@ -509,9 +662,24 @@ namespace Watercolor.Api.Migrations
                     b.Navigation("Variants");
                 });
 
+            modelBuilder.Entity("Watercolor.Api.Models.Brand", b =>
+                {
+                    b.Navigation("Paints");
+                });
+
             modelBuilder.Entity("Watercolor.Api.Models.Order", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Watercolor.Api.Models.Paint", b =>
+                {
+                    b.Navigation("Pigments");
+                });
+
+            modelBuilder.Entity("Watercolor.Api.Models.Pigment", b =>
+                {
+                    b.Navigation("Paints");
                 });
 #pragma warning restore 612, 618
         }

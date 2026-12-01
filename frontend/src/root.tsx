@@ -31,8 +31,6 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Orijinal suluboya eserler ve baskılar." />
-        <title>Suluboya Galerisi</title>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Meta />
         <Links />
@@ -45,6 +43,10 @@ export function Layout({ children }: { children: ReactNode }) {
       </body>
     </html>
   )
+}
+
+export function meta() {
+  return [{ title: 'Suluboya Galerisi' }, { name: 'description', content: 'Orijinal suluboya eserler ve baskılar.' }]
 }
 
 export default function Root() {

@@ -1,0 +1,793 @@
+{
+  "brand": "Mijello",
+  "slug": "mijello",
+  "line": "Mission Gold Class",
+  "sourceUrl": "https://www.jacksonsart.com/media/pdf/mijello_mission_gold_cc.pdf",
+  "checkedAt": "2026-12-01",
+  "notes": [
+    "Kaynak: satıcıda (Jackson's) yayımlanan Mission Gold renk kartı PDF'i; güncelliği üreticiden doğrulanmalı.",
+    "PDF metninden okundu, 96 rengin tamamı sayfa 6-7 görüntüleriyle karşılaştırılarak doğrulandı.",
+    "W519 ve W572 için kaynakta \"R122\" ve \"R179\" yazıyor (\"P\" eksik); proje sahibinin onayıyla PR122 ve PR179 olarak düzeltildi (2026-12-01)."
+  ],
+  "paints": [
+    {
+      "code": "W526",
+      "name": "Aureolin",
+      "pigments": [
+        "PY3",
+        "PBr25"
+      ]
+    },
+    {
+      "code": "W584",
+      "name": "Bamboo Green",
+      "pigments": [
+        "PG36"
+      ]
+    },
+    {
+      "code": "W580",
+      "name": "Blue Grey",
+      "pigments": [
+        "PB28",
+        "PW6",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "W576",
+      "name": "Blue Violet",
+      "pigments": [
+        "PB29",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W595",
+      "name": "Bluish Pearl",
+      "pigments": [
+        "PW6"
+      ]
+    },
+    {
+      "code": "W553",
+      "name": "Bright Clear Violet",
+      "pigments": [
+        "PV3:1",
+        "PB29",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W551",
+      "name": "Bright Opera",
+      "pigments": [
+        "BV10",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W556",
+      "name": "Bright Rose",
+      "pigments": [
+        "BV7",
+        "BV10",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W557",
+      "name": "Bright Violet",
+      "pigments": [
+        "BV7",
+        "PR122",
+        "PV15"
+      ]
+    },
+    {
+      "code": "W555",
+      "name": "Brilliant Pink",
+      "pigments": [
+        "PR209",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W564",
+      "name": "Burnt Sienna",
+      "pigments": [
+        "PBr25",
+        "PR112",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W570",
+      "name": "Burnt Umber",
+      "pigments": [
+        "PBr7",
+        "PBr25",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W541",
+      "name": "Cerulean Blue",
+      "pigments": [
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "W573",
+      "name": "Cherry Red",
+      "pigments": [
+        "PR209"
+      ]
+    },
+    {
+      "code": "W501",
+      "name": "Chinese White",
+      "pigments": [
+        "PW6"
+      ]
+    },
+    {
+      "code": "W542",
+      "name": "Cobalt Blue No.1",
+      "pigments": [
+        "PB29",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "W549",
+      "name": "Cobalt Blue No.2",
+      "pigments": [
+        "PB28"
+      ]
+    },
+    {
+      "code": "W589",
+      "name": "Cobalt Green",
+      "pigments": [
+        "PG7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W590",
+      "name": "Cobalt Turquoise",
+      "pigments": [
+        "PB28",
+        "PY3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W530",
+      "name": "Compose Blue",
+      "pigments": [
+        "PG36",
+        "PB15:3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W597",
+      "name": "Compose Opera",
+      "pigments": [
+        "PV19",
+        "PW6",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W599",
+      "name": "Compose Rose",
+      "pigments": [
+        "PR122",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W598",
+      "name": "Compose Violet",
+      "pigments": [
+        "PB15:3",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W602",
+      "name": "Compose Violet Deep",
+      "pigments": [
+        "PB15:3",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W514",
+      "name": "Crimson Lake",
+      "pigments": [
+        "PR202"
+      ]
+    },
+    {
+      "code": "W504",
+      "name": "Davy’s Grey",
+      "pigments": [
+        "PY3",
+        "PBk7",
+        "PW6",
+        "PB27"
+      ]
+    },
+    {
+      "code": "W588",
+      "name": "Emerald Green",
+      "pigments": [
+        "PY3",
+        "PG7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W525",
+      "name": "Gamboge",
+      "pigments": [
+        "PY154",
+        "PO73",
+        "PBr7"
+      ]
+    },
+    {
+      "code": "W529",
+      "name": "Gold Brown",
+      "pigments": [
+        "PBr25",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W600",
+      "name": "Green Gold",
+      "pigments": [
+        "PY150"
+      ]
+    },
+    {
+      "code": "W540",
+      "name": "Green Grey",
+      "pigments": [
+        "PG36",
+        "PBr7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W531",
+      "name": "Greenish Yellow",
+      "pigments": [
+        "PY150",
+        "PG36",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W505",
+      "name": "Grey of Grey",
+      "pigments": [
+        "PBk7",
+        "PW6",
+        "PB60"
+      ]
+    },
+    {
+      "code": "W535",
+      "name": "Hooker’s Green",
+      "pigments": [
+        "PG36",
+        "PBr25",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W579",
+      "name": "Horizon Blue",
+      "pigments": [
+        "PB15:3",
+        "PY3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W601",
+      "name": "Indian Red",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "W524",
+      "name": "Indian Yellow",
+      "pigments": [
+        "PY150",
+        "PY65",
+        "PBr25"
+      ]
+    },
+    {
+      "code": "W546",
+      "name": "Indigo",
+      "pigments": [
+        "PB29",
+        "PB27",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "W502",
+      "name": "Ivory Black",
+      "pigments": [
+        "PBk7"
+      ]
+    },
+    {
+      "code": "W528",
+      "name": "Jaune Brilliant No.1",
+      "pigments": [
+        "PO73",
+        "PY65",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W520",
+      "name": "Jaune Brilliant No.2",
+      "pigments": [
+        "PO73",
+        "PBr7",
+        "PW6",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W577",
+      "name": "Lavender",
+      "pigments": [
+        "PB29",
+        "PV15",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W587",
+      "name": "Leaf Green",
+      "pigments": [
+        "PY3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W521",
+      "name": "Lemon Yellow",
+      "pigments": [
+        "PY3"
+      ]
+    },
+    {
+      "code": "W562",
+      "name": "Light Red",
+      "pigments": [
+        "PBr25",
+        "PR112",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W558",
+      "name": "Lilac",
+      "pigments": [
+        "PV15",
+        "PR122",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W548",
+      "name": "Manganese Blue",
+      "pigments": [
+        "PB15:3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W582",
+      "name": "Marine Blue",
+      "pigments": [
+        "PB15:3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W593",
+      "name": "Melon Green",
+      "pigments": [
+        "PG7",
+        "PY3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W547",
+      "name": "Mijello Blue",
+      "pigments": [
+        "PB27",
+        "PR202"
+      ]
+    },
+    {
+      "code": "W527",
+      "name": "Naples Yellow",
+      "pigments": [
+        "PY154",
+        "PY65",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W503",
+      "name": "Neutral Tint",
+      "pigments": [
+        "PB27",
+        "PBk7",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W533",
+      "name": "Olive Green",
+      "pigments": [
+        "PG36",
+        "PY150",
+        "PR112"
+      ]
+    },
+    {
+      "code": "W517",
+      "name": "Orange",
+      "pigments": [
+        "PO73",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W543",
+      "name": "Peacock Blue",
+      "pigments": [
+        "PB15:3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W515",
+      "name": "Permanent Alizarin Crimson",
+      "pigments": [
+        "PV19",
+        "PR179",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W585",
+      "name": "Permanent Green No.1",
+      "pigments": [
+        "PY3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W586",
+      "name": "Permanent Green No.2",
+      "pigments": [
+        "PY3",
+        "PY65",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W519",
+      "name": "Permanent Magenta",
+      "pigments": [
+        "PR122"
+      ]
+    },
+    {
+      "code": "W511",
+      "name": "Permanent Red",
+      "pigments": [
+        "PR112"
+      ]
+    },
+    {
+      "code": "W574",
+      "name": "Permanent Red Deep",
+      "pigments": [
+        "PR254"
+      ]
+    },
+    {
+      "code": "W512",
+      "name": "Permanent Rose",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "W523",
+      "name": "Permanent Yellow Deep",
+      "pigments": [
+        "PY65"
+      ]
+    },
+    {
+      "code": "W522",
+      "name": "Permanent Yellow Light",
+      "pigments": [
+        "PY154"
+      ]
+    },
+    {
+      "code": "W572",
+      "name": "Perylene Maroon",
+      "pigments": [
+        "PR179"
+      ]
+    },
+    {
+      "code": "W544",
+      "name": "Prussian Blue",
+      "pigments": [
+        "PB27"
+      ]
+    },
+    {
+      "code": "W539",
+      "name": "Prussian Green",
+      "pigments": [
+        "PB27",
+        "PG7"
+      ]
+    },
+    {
+      "code": "W569",
+      "name": "Raw Sienna",
+      "pigments": [
+        "PY42",
+        "PY65",
+        "PBr25"
+      ]
+    },
+    {
+      "code": "W563",
+      "name": "Raw Umber",
+      "pigments": [
+        "PBr7",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W565",
+      "name": "Red Brown",
+      "pigments": [
+        "PBr25"
+      ]
+    },
+    {
+      "code": "W552",
+      "name": "Red Violet",
+      "pigments": [
+        "PR122",
+        "PB29"
+      ]
+    },
+    {
+      "code": "W513",
+      "name": "Rose Madder",
+      "pigments": [
+        "PR176"
+      ]
+    },
+    {
+      "code": "W571",
+      "name": "Rubine",
+      "pigments": [
+        "PR254",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W534",
+      "name": "Sap Green",
+      "pigments": [
+        "PG36",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W567",
+      "name": "Sepia",
+      "pigments": [
+        "PBr7",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "W583",
+      "name": "Shadow Green",
+      "pigments": [
+        "PG7",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "W592",
+      "name": "Shadow Violet",
+      "pigments": [
+        "PG7",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W554",
+      "name": "Shell Pink",
+      "pigments": [
+        "PO73",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W507",
+      "name": "Titanium White",
+      "pigments": [
+        "PW6"
+      ]
+    },
+    {
+      "code": "W538",
+      "name": "Turquoise Blue",
+      "pigments": [
+        "PG7",
+        "PB15:3",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W581",
+      "name": "Ultramarine Light",
+      "pigments": [
+        "PB29"
+      ]
+    },
+    {
+      "code": "W559",
+      "name": "Ultramarine Violet",
+      "pigments": [
+        "PV15",
+        "PB15:3",
+        "PR122"
+      ]
+    },
+    {
+      "code": "W545",
+      "name": "Utramarine Deep",
+      "pigments": [
+        "PB29",
+        "PV15"
+      ]
+    },
+    {
+      "code": "W566",
+      "name": "Van Dyke Brown",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "W537",
+      "name": "Van Dyke Green",
+      "pigments": [
+        "PG7",
+        "PBr25"
+      ]
+    },
+    {
+      "code": "W578",
+      "name": "Verditer Blue",
+      "pigments": [
+        "PB28",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W516",
+      "name": "Vermilion",
+      "pigments": [
+        "PR112",
+        "PO73"
+      ]
+    },
+    {
+      "code": "W591",
+      "name": "Violet Grey",
+      "pigments": [
+        "PV15",
+        "PR202",
+        "PR122",
+        "PW6"
+      ]
+    },
+    {
+      "code": "W536",
+      "name": "Viridian",
+      "pigments": [
+        "PG7"
+      ]
+    },
+    {
+      "code": "W575",
+      "name": "W511 C A Permanent Red Scarlet Lake",
+      "pigments": [
+        "PR112"
+      ]
+    },
+    {
+      "code": "W532",
+      "name": "Yellow Green",
+      "pigments": [
+        "PG36",
+        "PY3"
+      ]
+    },
+    {
+      "code": "W506",
+      "name": "Yellow Grey",
+      "pigments": [
+        "PY154",
+        "PBk7",
+        "PW6",
+        "PBr7"
+      ]
+    },
+    {
+      "code": "W561",
+      "name": "Yellow Ochre No.1",
+      "pigments": [
+        "PY42",
+        "PY150"
+      ]
+    },
+    {
+      "code": "W568",
+      "name": "Yellow Ochre No.2",
+      "pigments": [
+        "PY42"
+      ]
+    },
+    {
+      "code": "W518",
+      "name": "Yellow Orange",
+      "pigments": [
+        "PO73",
+        "PY65"
+      ]
+    },
+    {
+      "code": "W596",
+      "name": "Yellowish Pearl",
+      "pigments": [
+        "PW6"
+      ]
+    }
+  ]
+}

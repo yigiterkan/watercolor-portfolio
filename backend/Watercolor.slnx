@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Watercolor.Api.Tests/Watercolor.Api.Tests.csproj" />
   <Project Path="Watercolor.Api/Watercolor.Api.csproj" />
 </Solution>

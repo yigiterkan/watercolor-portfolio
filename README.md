@@ -41,6 +41,12 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 - Checkout with shipping address and card payment on iyzico's hosted payment page (3D Secure); order history and order detail
 - Cancel an order while it is unpaid or still pending; a paid order is refunded and the stock goes back on sale
 
+**Pigment guide** (`/pigments`)
+- An instructor names a paint by brand and colour name; the guide looks up its Colour Index pigment codes and shows the equivalent paints in the user's own brand: same pigment, same pigment mix, or similar
+- If the instructor's brand is not listed, the pigment code printed on the tube can be searched directly
+- 800+ paints from Daniel Smith, Schmincke, Winsor & Newton, Mijello Mission Gold, White Nights and QoR, each with its source and the date it was checked; whites and shimmer paints are left out
+- Pigment pages are pre-rendered at build time for search engines
+
 **Admin**
 - Order list with status filter and pagination; orders move one step at a time: Pending → Confirmed → Shipped → Delivered, and can be cancelled (with refund) before shipping
 - Live notification (SignalR) when a customer places or cancels an order; the order list refreshes by itself
@@ -64,7 +70,7 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React 19, TypeScript, Vite, Material UI, React Router, SignalR client |
+| Frontend | React 19, TypeScript, Vite, Material UI, React Router (framework mode, pre-rendering), SignalR client |
 | Backend | ASP.NET Core Web API (.NET 10), Entity Framework Core 10, ASP.NET Core Identity, JWT, SignalR, SkiaSharp |
 | Payments | iyzico (Checkout Form, sandbox) |
 | Database | PostgreSQL (Npgsql) |
@@ -83,6 +89,7 @@ backend/
     Services/        Order cancellation
     Payments/        Payment gateway (iyzico + development test page), payment flow, expiry job
     Hubs/            SignalR hub for admin notifications
+    Pigments/        Pigment data import and paint matching rules
     Migrations/      EF Core migrations
 frontend/
   src/
@@ -91,6 +98,10 @@ frontend/
     cart/            Cart state
     components/      Shared UI (header, cards, protected route…)
     pages/           Public, customer and admin pages
+    routes/          Pre-rendered route modules (pigment guide)
+    pigments/        Pigment guide components and build-time data reader
+  Watercolor.Api.Tests/  Unit tests (matching rules, pigment codes, data files)
+data/pigments/       Pigment data: one JSON file per brand plus the pigment list
 docs/screenshots/    Screenshots used in this README
 ```
 
@@ -147,10 +158,11 @@ cd backend
 dotnet tool restore
 dotnet ef database update --project Watercolor.Api
 cd Watercolor.Api
+dotnet run -- import-pigments   # loads data/pigments into the database; safe to re-run
 dotnet run
 ```
 
-The API runs at `http://localhost:5216`. In development, the OpenAPI document is available at `/openapi/v1.json`, and `Watercolor.Api.http` contains ready-made requests.
+Run the tests with `dotnet test` from `backend`. The API runs at `http://localhost:5216`. In development, the OpenAPI document is available at `/openapi/v1.json`, and `Watercolor.Api.http` contains ready-made requests.
 
 ### 4. Frontend
 
@@ -161,6 +173,8 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. The Vite dev server proxies `/api`, `/uploads` and the `/hubs` WebSocket to the backend.
+
+`npm run build` writes the site to `frontend/build/client`. The pigment pages are pre-rendered from `data/pigments` (no API needed at build time); set `VITE_SITE_URL` (for example `https://example.com`) to also produce canonical links, `sitemap.xml` and `robots.txt`. The web server must serve `<path>/index.html` for pre-rendered pages, answer missing `*.data` files with 404, and fall back to `index.html` for every other unknown path.
 
 ## API overview
 
@@ -180,6 +194,10 @@ Open `http://localhost:5173`. The Vite dev server proxies `/api`, `/uploads` and
 | `POST` | `/api/payments/callback` | Payment provider redirect (form post) |
 | `GET` | `/api/admin/orders?status=&page=&pageSize=` | Admin |
 | `PATCH` | `/api/admin/orders/{id}/status` | Admin (including `Cancelled`) |
+| `GET` | `/api/brands` | Public |
+| `GET` | `/api/paints?brand=&search=&page=&pageSize=` | Public |
+| `GET` | `/api/paints/{id}`, `/api/paints/{id}/matches?brand=` | Public |
+| `GET` | `/api/pigments`, `/api/pigments/{slug}` | Public |
 | WebSocket | `/hubs/admin` (`OrderCreated`, `OrderCancelled`) | Admin |
 
 ## Roadmap

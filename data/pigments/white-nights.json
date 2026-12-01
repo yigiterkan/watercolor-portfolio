@@ -1,0 +1,953 @@
+{
+  "brand": "St. Petersburg (Nevskaya Palitra)",
+  "slug": "white-nights",
+  "line": "White Nights",
+  "sourceUrl": "https://nevskayapalitra.com/upload/iblock/59e/r4ytziur8ksc7a5xbu0v2gbh8ylynm3a/Wn.pdf",
+  "checkedAt": "2026-12-01",
+  "notes": [
+    "Kaynak: üreticinin resmî White Nights kataloğu (PDF).",
+    "Kod: renk numarası. Sayfa 15-16 görüntüleriyle doğrulandı.",
+    "Metalik renkler için katalogda pigment bilgisi yok.",
+    "\"effect\": true = metalik renk (proje sınıflandırması); rehbere alınmaz."
+  ],
+  "paints": [
+    {
+      "code": "981",
+      "name": "Antique Gold",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "559",
+      "name": "Aquamarine Mist",
+      "pigments": [
+        "PB29",
+        "PG7"
+      ]
+    },
+    {
+      "code": "253",
+      "name": "Aureolin",
+      "pigments": [
+        "PY151"
+      ]
+    },
+    {
+      "code": "968",
+      "name": "Aztec Gold",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "513",
+      "name": "Azure",
+      "pigments": [
+        "PB15"
+      ]
+    },
+    {
+      "code": "519",
+      "name": "Azure Blue",
+      "pigments": [
+        "PB15:3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "515",
+      "name": "Blue",
+      "pigments": [
+        "PB15:6"
+      ]
+    },
+    {
+      "code": "510",
+      "name": "Blue Lake",
+      "pigments": [
+        "PB1"
+      ]
+    },
+    {
+      "code": "558",
+      "name": "Blue Mist",
+      "pigments": [
+        "PB29",
+        "PG7"
+      ]
+    },
+    {
+      "code": "556",
+      "name": "Blue Shadows",
+      "pigments": [
+        "PB29",
+        "PBk11"
+      ]
+    },
+    {
+      "code": "509",
+      "name": "Bright Blue",
+      "pigments": [
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "963",
+      "name": "Bronze",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "406",
+      "name": "Burnt Sienna",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "408",
+      "name": "Burnt Umber",
+      "pigments": [
+        "PBr7"
+      ]
+    },
+    {
+      "code": "203",
+      "name": "Cadmium Lemon",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "304",
+      "name": "Cadmium Orange",
+      "pigments": [
+        "PO20"
+      ]
+    },
+    {
+      "code": "302",
+      "name": "Cadmium Red Light",
+      "pigments": [
+        "PR108"
+      ]
+    },
+    {
+      "code": "201",
+      "name": "Cadmium Yellow Medium",
+      "pigments": [
+        "PY35"
+      ]
+    },
+    {
+      "code": "604",
+      "name": "Caput Mortuum",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "319",
+      "name": "Carmine",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "512",
+      "name": "Celestial Blue",
+      "pigments": [
+        "PW6",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "503",
+      "name": "Ceruleum Blue",
+      "pigments": [
+        "PB35"
+      ]
+    },
+    {
+      "code": "563",
+      "name": "Chromium Cobalt Mist",
+      "pigments": [
+        "PB28",
+        "PG17"
+      ]
+    },
+    {
+      "code": "533",
+      "name": "Chromium cobalt turkish",
+      "pigments": [
+        "PB36"
+      ]
+    },
+    {
+      "code": "704",
+      "name": "Chromium Oxide",
+      "pigments": [
+        "PG17"
+      ]
+    },
+    {
+      "code": "325",
+      "name": "Claret",
+      "pigments": [
+        "PR12"
+      ]
+    },
+    {
+      "code": "532",
+      "name": "Cobalt Azure Blue",
+      "pigments": [
+        "PB36"
+      ]
+    },
+    {
+      "code": "508",
+      "name": "Cobalt Blue",
+      "pigments": [
+        "PB28"
+      ]
+    },
+    {
+      "code": "560",
+      "name": "Cobalt Mist",
+      "pigments": [
+        "PB28",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "531",
+      "name": "Cobalt Turquoise",
+      "pigments": [
+        "PB28"
+      ]
+    },
+    {
+      "code": "964",
+      "name": "Copper",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "355",
+      "name": "Coral",
+      "pigments": [
+        "PR242",
+        "PW6"
+      ]
+    },
+    {
+      "code": "555",
+      "name": "Dark Blue Shadows",
+      "pigments": [
+        "PBk11",
+        "PB15:6"
+      ]
+    },
+    {
+      "code": "628",
+      "name": "Dioxazine Violet",
+      "pigments": [
+        "PV23"
+      ]
+    },
+    {
+      "code": "255",
+      "name": "Dunes",
+      "pigments": [
+        "PY42",
+        "PBr6",
+        "PBk7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "713",
+      "name": "Emerald Green",
+      "pigments": [
+        "PG7"
+      ]
+    },
+    {
+      "code": "321",
+      "name": "English Red",
+      "pigments": [
+        "PR101"
+      ]
+    },
+    {
+      "code": "364",
+      "name": "Geranium Red",
+      "pigments": [
+        "PR242"
+      ]
+    },
+    {
+      "code": "216",
+      "name": "Golden",
+      "pigments": [
+        "PY3",
+        "PO64"
+      ]
+    },
+    {
+      "code": "217",
+      "name": "Golden Deep",
+      "pigments": [
+        "PO62"
+      ]
+    },
+    {
+      "code": "725",
+      "name": "Green",
+      "pigments": [
+        "PG8"
+      ]
+    },
+    {
+      "code": "730",
+      "name": "Green Earth",
+      "pigments": [
+        "PBr7",
+        "PG17"
+      ]
+    },
+    {
+      "code": "717",
+      "name": "Green Light",
+      "pigments": [
+        "PG36"
+      ]
+    },
+    {
+      "code": "719",
+      "name": "Green Original",
+      "pigments": [
+        "PY35",
+        "PG7"
+      ]
+    },
+    {
+      "code": "760",
+      "name": "Green Shadows",
+      "pigments": [
+        "PBk11",
+        "PG7"
+      ]
+    },
+    {
+      "code": "562",
+      "name": "Grey-blue Mist",
+      "pigments": [
+        "PB29",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "832",
+      "name": "Grey-rose Mist",
+      "pigments": [
+        "PB29",
+        "PG17",
+        "PR187"
+      ]
+    },
+    {
+      "code": "632",
+      "name": "Hematite Mist",
+      "pigments": [
+        "PB29",
+        "PR101"
+      ]
+    },
+    {
+      "code": "969",
+      "name": "Inca Gold",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "537",
+      "name": "Indanthrene Blue Light",
+      "pigments": [
+        "PB60"
+      ]
+    },
+    {
+      "code": "244",
+      "name": "Indian Gold",
+      "pigments": [
+        "PY150",
+        "PR101"
+      ]
+    },
+    {
+      "code": "228",
+      "name": "Indian Yellow",
+      "pigments": [
+        "PY150"
+      ]
+    },
+    {
+      "code": "516",
+      "name": "Indigo",
+      "pigments": [
+        "PB15:6",
+        "PBk7",
+        "PV23"
+      ]
+    },
+    {
+      "code": "257",
+      "name": "Irgazin Yellow",
+      "pigments": [
+        "PY129"
+      ]
+    },
+    {
+      "code": "811",
+      "name": "Ivory Black (HUE)",
+      "pigments": [
+        "PR102",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "801",
+      "name": "Lamp Black",
+      "pigments": [
+        "PBk7"
+      ]
+    },
+    {
+      "code": "625",
+      "name": "Lavender",
+      "pigments": [
+        "PV15",
+        "PB29",
+        "PW6"
+      ]
+    },
+    {
+      "code": "214",
+      "name": "Lemon",
+      "pigments": [
+        "PY3"
+      ]
+    },
+    {
+      "code": "626",
+      "name": "Lilac",
+      "pigments": [
+        "PV19",
+        "PW6"
+      ]
+    },
+    {
+      "code": "631",
+      "name": "Lilac Mist",
+      "pigments": [
+        "PB29",
+        "PR122"
+      ]
+    },
+    {
+      "code": "313",
+      "name": "Madder Lake Red Light",
+      "pigments": [
+        "PR187"
+      ]
+    },
+    {
+      "code": "369",
+      "name": "Magnolia",
+      "pigments": [
+        "PV19",
+        "PW6"
+      ]
+    },
+    {
+      "code": "818",
+      "name": "Marengo",
+      "pigments": [
+        "PB15",
+        "PBk7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "432",
+      "name": "Maroon",
+      "pigments": [
+        "PBr7",
+        "PV19",
+        "PW6"
+      ]
+    },
+    {
+      "code": "800",
+      "name": "Mars Black",
+      "pigments": [
+        "PBk11"
+      ]
+    },
+    {
+      "code": "412",
+      "name": "Mars Brown",
+      "pigments": [
+        "PBr6"
+      ]
+    },
+    {
+      "code": "745",
+      "name": "May Green",
+      "pigments": [
+        "PY3",
+        "PG36"
+      ]
+    },
+    {
+      "code": "735",
+      "name": "Mint",
+      "pigments": [
+        "PG7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "433",
+      "name": "Mocha",
+      "pigments": [
+        "PR102",
+        "PV55",
+        "PW6"
+      ]
+    },
+    {
+      "code": "222",
+      "name": "Naples Flesh",
+      "pigments": [
+        "PO62",
+        "PW6"
+      ]
+    },
+    {
+      "code": "254",
+      "name": "Naples Orange",
+      "pigments": [
+        "PY216"
+      ]
+    },
+    {
+      "code": "209",
+      "name": "Naples Yellow",
+      "pigments": [
+        "PY42",
+        "PY35",
+        "PO20",
+        "PW4"
+      ]
+    },
+    {
+      "code": "219",
+      "name": "Naples Yellow Light",
+      "pigments": [
+        "PY216"
+      ]
+    },
+    {
+      "code": "368",
+      "name": "Neon Rose",
+      "pigments": [
+        "PR122"
+      ],
+      "otherColorants": [
+        "pink fluorescent pigment"
+      ]
+    },
+    {
+      "code": "805",
+      "name": "Neutral Black",
+      "pigments": [
+        "PR187",
+        "PB15:1",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "206",
+      "name": "Ochre Light",
+      "pigments": [
+        "PY43"
+      ]
+    },
+    {
+      "code": "727",
+      "name": "Olive Green",
+      "pigments": [
+        "PY1",
+        "PG17",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "315",
+      "name": "Orange",
+      "pigments": [
+        "PO64"
+      ]
+    },
+    {
+      "code": "812",
+      "name": "Payne’s Grey",
+      "pigments": [
+        "PBk7",
+        "PB15",
+        "PV23"
+      ]
+    },
+    {
+      "code": "256",
+      "name": "Peach",
+      "pigments": [
+        "PY3",
+        "PO64",
+        "PW6"
+      ]
+    },
+    {
+      "code": "819",
+      "name": "Pearl-grey",
+      "pigments": [
+        "PR102",
+        "PBk7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "627",
+      "name": "Perylene Violet",
+      "pigments": [
+        "PV29"
+      ]
+    },
+    {
+      "code": "258",
+      "name": "Petersburg Ochre",
+      "pigments": [
+        "PY42",
+        "PBk8",
+        "PW6"
+      ]
+    },
+    {
+      "code": "366",
+      "name": "Pink Peony",
+      "pigments": [
+        "PR122",
+        "PW6"
+      ]
+    },
+    {
+      "code": "518",
+      "name": "Prussian Blue",
+      "pigments": [
+        "PB27"
+      ]
+    },
+    {
+      "code": "609",
+      "name": "Quinacridone Lilac",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "361",
+      "name": "Quinacridone Red",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "324",
+      "name": "Quinacridone Rose",
+      "pigments": [
+        "PR122"
+      ]
+    },
+    {
+      "code": "385",
+      "name": "Quinacridone Scarlet",
+      "pigments": [
+        "PR209"
+      ]
+    },
+    {
+      "code": "621",
+      "name": "Quinacridone Violet",
+      "pigments": [
+        "PV55"
+      ]
+    },
+    {
+      "code": "622",
+      "name": "Quinacridone Violet Rose",
+      "pigments": [
+        "PV19"
+      ]
+    },
+    {
+      "code": "405",
+      "name": "Raw Sienna",
+      "pigments": [
+        "PY43"
+      ]
+    },
+    {
+      "code": "309",
+      "name": "Red Ochre",
+      "pigments": [
+        "PR102"
+      ]
+    },
+    {
+      "code": "367",
+      "name": "Rose Quartz",
+      "pigments": [
+        "PR170",
+        "PW6"
+      ]
+    },
+    {
+      "code": "528",
+      "name": "Royal Blue",
+      "pigments": [
+        "PB29",
+        "PW6"
+      ]
+    },
+    {
+      "code": "323",
+      "name": "Ruby",
+      "pigments": [
+        "PR170"
+      ]
+    },
+    {
+      "code": "716",
+      "name": "Sap Green",
+      "pigments": [
+        "PY150",
+        "PG36",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "318",
+      "name": "Scarlet",
+      "pigments": [
+        "PR188"
+      ]
+    },
+    {
+      "code": "413",
+      "name": "Sepia",
+      "pigments": [
+        "PR102",
+        "PR187",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "962",
+      "name": "Silver Deep",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "961",
+      "name": "Silver Light",
+      "pigments": [],
+      "otherColorants": [
+        "metalik pigment (katalogda kod verilmemiş)"
+      ],
+      "effect": true
+    },
+    {
+      "code": "557",
+      "name": "Sky-blue Shadows",
+      "pigments": [
+        "PB28",
+        "PBk11"
+      ]
+    },
+    {
+      "code": "761",
+      "name": "Taiga Mist",
+      "pigments": [
+        "PBr7",
+        "PB15:3"
+      ]
+    },
+    {
+      "code": "226",
+      "name": "Titian Red",
+      "pigments": [
+        "PO36"
+      ]
+    },
+    {
+      "code": "507",
+      "name": "Turquoise Blue",
+      "pigments": [
+        "PB15:3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "511",
+      "name": "Ultramarine",
+      "pigments": [
+        "PB29"
+      ]
+    },
+    {
+      "code": "521",
+      "name": "Ultramarine Deep",
+      "pigments": [
+        "PB29"
+      ]
+    },
+    {
+      "code": "613",
+      "name": "Ultramarine Violet",
+      "pigments": [
+        "PV15"
+      ]
+    },
+    {
+      "code": "418",
+      "name": "Umber",
+      "pigments": [
+        "PY43",
+        "PBr7",
+        "PBk7"
+      ]
+    },
+    {
+      "code": "401",
+      "name": "Vandyke Brown",
+      "pigments": [
+        "PR102",
+        "PBk8"
+      ]
+    },
+    {
+      "code": "357",
+      "name": "Venetian Red",
+      "pigments": [
+        "PR102",
+        "PR187"
+      ]
+    },
+    {
+      "code": "365",
+      "name": "Venice Purple",
+      "pigments": [
+        "PR179"
+      ]
+    },
+    {
+      "code": "607",
+      "name": "Violet",
+      "pigments": [
+        "PV3"
+      ]
+    },
+    {
+      "code": "630",
+      "name": "Violet Mist",
+      "pigments": [
+        "PB29",
+        "PG17",
+        "PR187"
+      ]
+    },
+    {
+      "code": "629",
+      "name": "Violet Shadows",
+      "pigments": [
+        "PBk11",
+        "PV23"
+      ]
+    },
+    {
+      "code": "806",
+      "name": "Voronezh Black",
+      "pigments": [
+        "PBk8"
+      ]
+    },
+    {
+      "code": "747",
+      "name": "Warm Green",
+      "pigments": [
+        "PY151",
+        "PG7",
+        "PW6"
+      ]
+    },
+    {
+      "code": "211",
+      "name": "Yellow",
+      "pigments": [
+        "PY154"
+      ]
+    },
+    {
+      "code": "218",
+      "name": "Yellow Ochre",
+      "pigments": [
+        "PY43",
+        "PY154"
+      ]
+    },
+    {
+      "code": "718",
+      "name": "Yellowish Green",
+      "pigments": [
+        "PY3",
+        "PG7"
+      ]
+    },
+    {
+      "code": "100",
+      "name": "Zinc White",
+      "pigments": [
+        "PW4"
+      ]
+    }
+  ]
+}

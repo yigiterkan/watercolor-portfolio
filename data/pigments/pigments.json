@@ -1,0 +1,567 @@
+{
+  "notes": [
+    "nameEn: Daniel Smith tablosundaki yaygın ad, yoksa QoR PDF'indeki kimyasal ad."
+  ],
+  "pigments": [
+    {
+      "code": "BV7",
+      "nameEn": null
+    },
+    {
+      "code": "BV10",
+      "nameEn": null
+    },
+    {
+      "code": "NR9",
+      "nameEn": null
+    },
+    {
+      "code": "PB1",
+      "nameEn": null
+    },
+    {
+      "code": "PB15",
+      "nameEn": "Phthalocyanine Blue"
+    },
+    {
+      "code": "PB15:0",
+      "nameEn": "Copper Phthalocyanine"
+    },
+    {
+      "code": "PB15:1",
+      "nameEn": null
+    },
+    {
+      "code": "PB15:3",
+      "nameEn": "Phthalocyanine Blue",
+      "chemicalName": "Copper Phthalocyanine"
+    },
+    {
+      "code": "PB15:6",
+      "nameEn": "Phthalocyanine Blue"
+    },
+    {
+      "code": "PB16",
+      "nameEn": "Phthalocyanine Blue (Metal Free)"
+    },
+    {
+      "code": "PB27",
+      "nameEn": "Prussian Blue",
+      "chemicalName": "Ferriammonium Ferrocyanide"
+    },
+    {
+      "code": "PB28",
+      "nameEn": "Cobalt Blue",
+      "chemicalName": "Oxides of Cobalt and Aluminum"
+    },
+    {
+      "code": "PB29",
+      "nameEn": "Ultramarine Blue",
+      "chemicalName": "Polysulfide of Sodium Alumino-Silicate"
+    },
+    {
+      "code": "PB35",
+      "nameEn": "Cerulean Blue"
+    },
+    {
+      "code": "PB36",
+      "nameEn": "Cobalt Turquoise",
+      "chemicalName": "Cobalt Chromite Spinel"
+    },
+    {
+      "code": "PB60",
+      "nameEn": "Indanthrone Blue",
+      "chemicalName": "Indanthrone"
+    },
+    {
+      "code": "PB66",
+      "nameEn": null
+    },
+    {
+      "code": "PB74",
+      "nameEn": null
+    },
+    {
+      "code": "PB82",
+      "nameEn": "Hybrid Inorganic/Organic Pigment"
+    },
+    {
+      "code": "PBk6",
+      "nameEn": "Lamp Black"
+    },
+    {
+      "code": "PBk7",
+      "nameEn": "Nearly Pure Amorphous Carbon"
+    },
+    {
+      "code": "PBk8",
+      "nameEn": null
+    },
+    {
+      "code": "PBk9",
+      "nameEn": "Ivory Black",
+      "chemicalName": "Carbonized Bones"
+    },
+    {
+      "code": "PBk10",
+      "nameEn": "Graphite Gray"
+    },
+    {
+      "code": "PBk11",
+      "nameEn": "Mars Black"
+    },
+    {
+      "code": "PBk19",
+      "nameEn": "Hydrated Aluminum Silicate"
+    },
+    {
+      "code": "PBk31",
+      "nameEn": "Perylene Green"
+    },
+    {
+      "code": "PBr6",
+      "nameEn": "Recycled Iron Oxide"
+    },
+    {
+      "code": "PBr7",
+      "nameEn": "Burnt Sienna",
+      "chemicalName": "Brown Iron Oxide"
+    },
+    {
+      "code": "PBr11",
+      "nameEn": "Magnesium Ferrite"
+    },
+    {
+      "code": "PBr24",
+      "nameEn": "Chrome Antimony Titanate"
+    },
+    {
+      "code": "PBr25",
+      "nameEn": "Benzimidazolone Brown"
+    },
+    {
+      "code": "PBr33",
+      "nameEn": null
+    },
+    {
+      "code": "PBr41",
+      "nameEn": null
+    },
+    {
+      "code": "PG7",
+      "nameEn": "Phthalocyanine Green",
+      "chemicalName": "Chlorinated Copper Phthalocyanine"
+    },
+    {
+      "code": "PG8",
+      "nameEn": null
+    },
+    {
+      "code": "PG17",
+      "nameEn": "Chromium Green Oxide",
+      "chemicalName": "Anhydrous Chromium Sesquioxide"
+    },
+    {
+      "code": "PG18",
+      "nameEn": "Viridian",
+      "chemicalName": "Hydrous Chromium Sesquioxide"
+    },
+    {
+      "code": "PG19",
+      "nameEn": "Cobalt Green Pale"
+    },
+    {
+      "code": "PG23",
+      "nameEn": "Natural Ferrous Silicate containing Magnesium and Natural Ferrous Silicates of Metal Oxides"
+    },
+    {
+      "code": "PG26",
+      "nameEn": "Cobalt Green Deep",
+      "chemicalName": "Cobalt Chromite Green Spinel"
+    },
+    {
+      "code": "PG36",
+      "nameEn": "Phthalocyanine Green",
+      "chemicalName": "Brominated & Chlorinated Copper Phthalocyanine"
+    },
+    {
+      "code": "PG50",
+      "nameEn": "Cobalt Green",
+      "chemicalName": "Cobalt Titanate Green Spinel"
+    },
+    {
+      "code": "PO20",
+      "nameEn": "Cadmium (Sulfo-Selenide) - (CC)"
+    },
+    {
+      "code": "PO36",
+      "nameEn": null
+    },
+    {
+      "code": "PO43",
+      "nameEn": "Perinone Orange"
+    },
+    {
+      "code": "PO48",
+      "nameEn": "Quinacridone Gold"
+    },
+    {
+      "code": "PO62",
+      "nameEn": "Benzimidazolone Orange"
+    },
+    {
+      "code": "PO64",
+      "nameEn": null
+    },
+    {
+      "code": "PO67",
+      "nameEn": null
+    },
+    {
+      "code": "PO71",
+      "nameEn": "Pyrrole Orange",
+      "chemicalName": "Diketopyrrole-pyrrole"
+    },
+    {
+      "code": "PO73",
+      "nameEn": "Pyrrole Orange",
+      "chemicalName": "Diketopyrrole-pyrrole"
+    },
+    {
+      "code": "PR12",
+      "nameEn": null
+    },
+    {
+      "code": "PR29",
+      "nameEn": "Perylene Violet"
+    },
+    {
+      "code": "PR48:4",
+      "nameEn": null
+    },
+    {
+      "code": "PR83",
+      "nameEn": "Alizarin Crimson"
+    },
+    {
+      "code": "PR83:1",
+      "nameEn": null
+    },
+    {
+      "code": "PR101",
+      "nameEn": "Transparent Red Oxide",
+      "chemicalName": "Synthetic Iron Oxide"
+    },
+    {
+      "code": "PR102",
+      "nameEn": "Calcined Yellow Ochre"
+    },
+    {
+      "code": "PR108",
+      "nameEn": "Cadmium (Sulfo-Selenide) - (CC)"
+    },
+    {
+      "code": "PR112",
+      "nameEn": null
+    },
+    {
+      "code": "PR122",
+      "nameEn": "Quinacridone Lilac",
+      "chemicalName": "Quinacridone Lightfastness"
+    },
+    {
+      "code": "PR144",
+      "nameEn": null
+    },
+    {
+      "code": "PR149",
+      "nameEn": "Perylene Scarlet"
+    },
+    {
+      "code": "PR168",
+      "nameEn": "Anthraquinoid Scarlet",
+      "chemicalName": "Brominated Anthanthrone"
+    },
+    {
+      "code": "PR170",
+      "nameEn": "Naphthol Red"
+    },
+    {
+      "code": "PR171",
+      "nameEn": "Benzimidazolone Maroon"
+    },
+    {
+      "code": "PR175",
+      "nameEn": "Benzimidazolone Red"
+    },
+    {
+      "code": "PR176",
+      "nameEn": "Benzimidazolone Carmine"
+    },
+    {
+      "code": "PR177",
+      "nameEn": "Anthraquinoid Red",
+      "chemicalName": "Anthraquinone"
+    },
+    {
+      "code": "PR178",
+      "nameEn": "Perylene Red"
+    },
+    {
+      "code": "PR179",
+      "nameEn": "Perylene Maroon",
+      "chemicalName": "Anthraquinone Perylene"
+    },
+    {
+      "code": "PR187",
+      "nameEn": null
+    },
+    {
+      "code": "PR188",
+      "nameEn": "Naphthol Red AS"
+    },
+    {
+      "code": "PR202",
+      "nameEn": "Quinacridone Magenta"
+    },
+    {
+      "code": "PR206",
+      "nameEn": "Quinacridone Burnt Scarlet",
+      "chemicalName": "Quinacridone"
+    },
+    {
+      "code": "PR207",
+      "nameEn": null
+    },
+    {
+      "code": "PR209",
+      "nameEn": "Quinacridone Coral"
+    },
+    {
+      "code": "PR233",
+      "nameEn": "Chrome Tin Pink Sphene"
+    },
+    {
+      "code": "PR242",
+      "nameEn": "Disazo Scarlet"
+    },
+    {
+      "code": "PR254",
+      "nameEn": "Pyrrole Red",
+      "chemicalName": "Diketopyrrole-pyrrole"
+    },
+    {
+      "code": "PR255",
+      "nameEn": "Pyrrole Scarlet",
+      "chemicalName": "Diketopyrrole-pyrrole"
+    },
+    {
+      "code": "PR264",
+      "nameEn": "Pyrrole Crimson",
+      "chemicalName": "Diketopyrrole-pyrrole"
+    },
+    {
+      "code": "PR287",
+      "nameEn": "Hybrid Inorganic/Organic Pigment"
+    },
+    {
+      "code": "PR290",
+      "nameEn": "Earthy Light Red"
+    },
+    {
+      "code": "PV3",
+      "nameEn": null
+    },
+    {
+      "code": "PV3:1",
+      "nameEn": null
+    },
+    {
+      "code": "PV14",
+      "nameEn": "Cobalt Violet"
+    },
+    {
+      "code": "PV15",
+      "nameEn": "Ultramarine Violet",
+      "chemicalName": "Polysulfide of Sodium-Alumino-Silicate"
+    },
+    {
+      "code": "PV16",
+      "nameEn": "Manganese Violet"
+    },
+    {
+      "code": "PV19",
+      "nameEn": "Quinacridone Red",
+      "chemicalName": "Quinacridone"
+    },
+    {
+      "code": "PV23",
+      "nameEn": "Dioxazine Purple",
+      "chemicalName": "Carbazole Dioxazine"
+    },
+    {
+      "code": "PV29",
+      "nameEn": "Perylene Violet"
+    },
+    {
+      "code": "PV32",
+      "nameEn": "Benzimidazolone Bordeaux"
+    },
+    {
+      "code": "PV37",
+      "nameEn": null
+    },
+    {
+      "code": "PV42",
+      "nameEn": "Quinacridone Pink"
+    },
+    {
+      "code": "PV49",
+      "nameEn": "Cobalt Violet"
+    },
+    {
+      "code": "PV55",
+      "nameEn": "Quinacridone Purple"
+    },
+    {
+      "code": "PV58",
+      "nameEn": "Hybrid Inorganic/Organic Pigment"
+    },
+    {
+      "code": "PV62",
+      "nameEn": null
+    },
+    {
+      "code": "PW4",
+      "nameEn": "Zinc White",
+      "chemicalName": "Zinc Oxide"
+    },
+    {
+      "code": "PW5",
+      "nameEn": null
+    },
+    {
+      "code": "PW6",
+      "nameEn": "Titanium White",
+      "chemicalName": "Titanium Dioxide Rutile"
+    },
+    {
+      "code": "PW6:1",
+      "nameEn": "Buff Titanium",
+      "chemicalName": "Titanium Dioxide Rutile"
+    },
+    {
+      "code": "PW20",
+      "nameEn": "Mica"
+    },
+    {
+      "code": "PY1",
+      "nameEn": null
+    },
+    {
+      "code": "PY3",
+      "nameEn": "Arylide Yellow 10G",
+      "chemicalName": "Arylide Yellow"
+    },
+    {
+      "code": "PY35",
+      "nameEn": "Cadmium Zinc Sulfide - (CC)"
+    },
+    {
+      "code": "PY40",
+      "nameEn": "Aureolin (Cobalt Yellow)"
+    },
+    {
+      "code": "PY42",
+      "nameEn": "Mars Yellow",
+      "chemicalName": "Synthetic Iron Oxide"
+    },
+    {
+      "code": "PY43",
+      "nameEn": "French Yellow Ochre",
+      "chemicalName": "Natural Hydrated Iron Oxide"
+    },
+    {
+      "code": "PY53",
+      "nameEn": "Nickel Titante Yellow",
+      "chemicalName": "Nickel Titanate"
+    },
+    {
+      "code": "PY65",
+      "nameEn": "Arylide Yellow RN"
+    },
+    {
+      "code": "PY83",
+      "nameEn": "Diarylide Yellow",
+      "chemicalName": "Diarylide Yellow HR-70"
+    },
+    {
+      "code": "PY97",
+      "nameEn": "Arylide Yellow FGL"
+    },
+    {
+      "code": "PY110",
+      "nameEn": "Isoindolinone Yellow R",
+      "chemicalName": "Isoindolinone Yellow"
+    },
+    {
+      "code": "PY119",
+      "nameEn": null
+    },
+    {
+      "code": "PY129",
+      "nameEn": "Azomethine Yellow 5G",
+      "chemicalName": "Copper Complex of Azomethine"
+    },
+    {
+      "code": "PY138",
+      "nameEn": "Quinophthalone Yellow"
+    },
+    {
+      "code": "PY139",
+      "nameEn": "Isoindoline Yellow"
+    },
+    {
+      "code": "PY150",
+      "nameEn": "Nickel Azo Yellow",
+      "chemicalName": "Nickel Complex Azo"
+    },
+    {
+      "code": "PY151",
+      "nameEn": "Benzimidazolone Yellow H4G"
+    },
+    {
+      "code": "PY153",
+      "nameEn": null
+    },
+    {
+      "code": "PY154",
+      "nameEn": "Benzimidazolone Yellow H3G"
+    },
+    {
+      "code": "PY155",
+      "nameEn": null
+    },
+    {
+      "code": "PY159",
+      "nameEn": null
+    },
+    {
+      "code": "PY175",
+      "nameEn": "Benzimidazolone Yellow H6G"
+    },
+    {
+      "code": "PY184",
+      "nameEn": "Bismuth Vanadate Yellow",
+      "chemicalName": "Bismuth Vanadate"
+    },
+    {
+      "code": "PY216",
+      "nameEn": null
+    },
+    {
+      "code": "PY223",
+      "nameEn": "Hybrid Inorganic/Organic Pigment"
+    }
+  ]
+}
