@@ -1,35 +1,26 @@
+import { createLocalStore } from '../utils/localStore.ts'
 import type { AuthSession } from './types.ts'
 
-const STORAGE_KEY = 'watercolor.auth'
-
-export function loadSession(): AuthSession | null {
+function parseSession(raw: string | null): AuthSession | null {
+  if (!raw) return null
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-
     const session = JSON.parse(raw) as AuthSession
-    if (new Date(session.expiresAt).getTime() <= Date.now()) {
-      localStorage.removeItem(STORAGE_KEY)
-      return null
-    }
-    return session
+    return new Date(session.expiresAt).getTime() > Date.now() ? session : null
   } catch {
     return null
   }
 }
 
+export const sessionStore = createLocalStore<AuthSession | null>('watercolor.auth', parseSession, null)
+
+export function loadSession(): AuthSession | null {
+  return typeof window === 'undefined' ? null : sessionStore.getSnapshot()
+}
+
 export function saveSession(session: AuthSession) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
-  } catch {
-    // Depolama kapalıysa oturum yalnızca sayfa açıkken geçerli olur.
-  }
+  sessionStore.write(JSON.stringify(session))
 }
 
 export function clearSession() {
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-  } catch {
-    // yok sayılır
-  }
+  sessionStore.write(null)
 }

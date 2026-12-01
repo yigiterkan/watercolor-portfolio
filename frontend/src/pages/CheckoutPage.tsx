@@ -1,4 +1,5 @@
-import { startTransition, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
@@ -15,7 +16,7 @@ import Loading from '../components/Loading.tsx'
 import { formatPrice } from '../utils/format.ts'
 import { variantLabel } from '../utils/variant.ts'
 
-function CheckoutPage() {
+function CheckoutPageContent() {
   const { items, clear } = useCart()
   const { lines, total, hasStockProblem, loading, error: loadError } = useCartLines()
   const navigate = useNavigate()
@@ -25,7 +26,9 @@ function CheckoutPage() {
   const [showErrors, setShowErrors] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [placedOrderId, setPlacedOrderId] = useState<number | null>(null)
 
+  if (placedOrderId !== null) return <Loading />
   if (items.length === 0) return <Navigate to="/cart" replace />
   if (loadError) return <Alert severity="error">Sepet yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
   if (loading) return <Loading />
@@ -48,10 +51,11 @@ function CheckoutPage() {
         shippingCity: city.trim(),
       })
       // Sipariş sayfası açılınca kullanıcı oradan ödeme sayfasına yönlendirilir.
+      // Önce "sipariş verildi" durumu işlenir; böylece sepet boşalınca "sepet boşsa /cart'a git"
+      // kontrolü sipariş sayfasına geçişi kesmez.
+      flushSync(() => setPlacedOrderId(order.id))
       navigate(`/orders/${order.id}`, { replace: true, state: { startPayment: true } })
-      // Sepeti, sayfa geçişiyle aynı transition'da boşalt; yoksa yukarıdaki
-      // "sepet boşsa /cart'a git" kontrolü araya girer.
-      startTransition(clear)
+      clear()
     } catch (err) {
       setError(
         err instanceof ApiError && err.status === 409
@@ -141,6 +145,12 @@ function CheckoutPage() {
       </Stack>
     </Stack>
   )
+}
+
+// Sepet tarayıcı depolamasından okunmadan içerik çizilmesin (boş sepet sanılıp yönlendirilmesin).
+function CheckoutPage() {
+  const { ready } = useCart()
+  return ready ? <CheckoutPageContent /> : <Loading />
 }
 
 export default CheckoutPage

@@ -95,7 +95,7 @@ function CartRow({ line }: { line: CartLine }) {
   )
 }
 
-function CartPage() {
+function CartPageContent() {
   const { lines, total, hasStockProblem, loading, error } = useCartLines()
 
   if (error) return <Alert severity="error">Sepet yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
@@ -143,6 +143,12 @@ function CartPage() {
       )}
     </>
   )
+}
+
+// Sepet tarayıcı depolamasından okunmadan içerik çizilmesin (boş sepet sanılıp yönlendirilmesin).
+function CartPage() {
+  const { ready } = useCart()
+  return ready ? <CartPageContent /> : <Loading />
 }
 
 export default CartPage

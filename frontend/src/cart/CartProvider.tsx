@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useSyncExternalStore, type ReactNode } from 'react'
+import { createLocalStore } from '../utils/localStore.ts'
+import { useHydrated } from '../utils/useHydrated.ts'
 import { CartContext, type CartContextValue, type CartItem } from './CartContext.ts'
 
 // Sepet biçimi değiştiğinde anahtar da değişir; eski biçimdeki sepetler okunmaz.
 const STORAGE_KEY = 'watercolor.cart.v2'
 
-function loadCart(): CartItem[] {
+function parseCart(raw: string | null): CartItem[] {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    const parsed: unknown = JSON.parse(raw ?? '[]')
     if (!Array.isArray(parsed)) return []
     return parsed.filter(
       (item): item is CartItem =>
@@ -17,24 +19,26 @@ function loadCart(): CartItem[] {
   }
 }
 
-function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(loadCart)
+const EMPTY: CartItem[] = []
+const cartStore = createLocalStore<CartItem[]>(STORAGE_KEY, parseCart, EMPTY)
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // Depolama kapalıysa sepet yalnızca sayfa açıkken tutulur.
-    }
-  }, [items])
+function updateCart(change: (current: CartItem[]) => CartItem[]) {
+  cartStore.write(JSON.stringify(change(cartStore.getSnapshot())))
+}
+
+function CartProvider({ children }: { children: ReactNode }) {
+  // Sepet yalnızca seçenek id'si ve adet tutar; fiyat ve stok her zaman API'den okunur.
+  const items = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, cartStore.getServerSnapshot)
+  const ready = useHydrated()
 
   const value = useMemo<CartContextValue>(
     () => ({
+      ready,
       items,
       count: items.reduce((sum, item) => sum + item.quantity, 0),
       quantityOf: (variantId) => items.find((item) => item.variantId === variantId)?.quantity ?? 0,
       add: (variantId) =>
-        setItems((current) =>
+        updateCart((current) =>
           current.some((item) => item.variantId === variantId)
             ? current.map((item) =>
                 item.variantId === variantId ? { ...item, quantity: item.quantity + 1 } : item,
@@ -42,15 +46,15 @@ function CartProvider({ children }: { children: ReactNode }) {
             : [...current, { variantId, quantity: 1 }],
         ),
       setQuantity: (variantId, quantity) =>
-        setItems((current) =>
+        updateCart((current) =>
           quantity <= 0
             ? current.filter((item) => item.variantId !== variantId)
             : current.map((item) => (item.variantId === variantId ? { ...item, quantity } : item)),
         ),
-      remove: (variantId) => setItems((current) => current.filter((item) => item.variantId !== variantId)),
-      clear: () => setItems([]),
+      remove: (variantId) => updateCart((current) => current.filter((item) => item.variantId !== variantId)),
+      clear: () => updateCart(() => []),
     }),
-    [items],
+    [ready, items],
   )
 
   return <CartContext value={value}>{children}</CartContext>

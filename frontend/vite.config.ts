@@ -1,8 +1,13 @@
-import react from '@vitejs/plugin-react'
+import { reactRouter } from '@react-router/dev/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [reactRouter()],
+  // Ön-render sırasında MUI ve Emotion'ın tek bir kopyası kullanılsın (MUI'nin React Router örneğindeki ayar).
+  ssr: {
+    optimizeDeps: { include: ['@emotion/*', '@mui/*'] },
+    noExternal: ['@emotion/*', '@mui/*'],
+  },
   server: {
     proxy: {
       '/api': 'http://localhost:5216',

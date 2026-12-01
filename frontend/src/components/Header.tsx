@@ -1,4 +1,4 @@
-import { startTransition, useState } from 'react'
+import { useState } from 'react'
 import AccountCircleIcon from '@mui/icons-material/AccountCircleOutlined'
 import MenuIcon from '@mui/icons-material/Menu'
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined'
@@ -89,13 +89,9 @@ function Header() {
   const handleLogout = () => {
     closeMenu()
     setDrawerOpen(false)
+    logout()
+    clearCart()
     navigate('/')
-    // Router konumu bir transition içinde günceller. Çıkışı da aynı transition'a alıyoruz ki
-    // korumalı bir sayfadayken ProtectedRoute araya girip /login'e yönlendirmesin.
-    startTransition(() => {
-      logout()
-      clearCart()
-    })
   }
 
   const pageLinks = [

@@ -3,6 +3,8 @@ import { createContext, useContext } from 'react'
 export type CartItem = { variantId: number; quantity: number }
 
 export type CartContextValue = {
+  // false: sepet henüz tarayıcı depolamasından okunmadı
+  ready: boolean
   items: CartItem[]
   count: number
   quantityOf: (variantId: number) => number

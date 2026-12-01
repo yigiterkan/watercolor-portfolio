@@ -3,6 +3,10 @@ import type { LoginInput, RegisterInput } from '../api/auth.ts'
 import type { User } from './types.ts'
 
 export type AuthContextValue = {
+  // false: oturum henüz tarayıcı depolamasından okunmadı (ön-render sayfanın ilk render'ı)
+  ready: boolean
+  // Kullanıcı kendisi çıkış yaptıysa korumalı sayfa ana sayfaya, oturum süresi dolduysa girişe yönlendirir.
+  signedOutByUser: boolean
   user: User | null
   isAdmin: boolean
   login: (input: LoginInput) => Promise<void>
