@@ -9,6 +9,8 @@ public record ArtworkDto(
     int Id,
     string Title,
     string? Description,
+    string? TitleEn,
+    string? DescriptionEn,
     string? ImageUrl,
     string? ThumbnailUrl,
     DateTime CreatedAt,
@@ -21,6 +23,12 @@ public class ArtworkRequest
 
     [StringLength(2000)]
     public string? Description { get; set; }
+
+    [StringLength(200)]
+    public string? TitleEn { get; set; }
+
+    [StringLength(2000)]
+    public string? DescriptionEn { get; set; }
 }
 
 public class VariantRequest

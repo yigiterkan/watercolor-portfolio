@@ -33,7 +33,7 @@ public class IyzicoPaymentGateway(IOptions<IyzicoOptions> settings, ILogger<Iyzi
 
         var request = new CreateCheckoutFormInitializeRequest
         {
-            Locale = Locale.TR.ToString(),
+            Locale = (order.Language == "en" ? Locale.EN : Locale.TR).ToString(),
             ConversationId = order.Id.ToString(CultureInfo.InvariantCulture),
             Price = Format(order.TotalPrice),
             PaidPrice = Format(order.TotalPrice),

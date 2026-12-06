@@ -18,19 +18,19 @@ import RegisterPage from './pages/RegisterPage.tsx'
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<GalleryPage />} />
-      <Route path="/artworks/:id" element={<ArtworkDetailPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/cart" element={<CartPage />} />
+      <Route index element={<GalleryPage />} />
+      <Route path="artworks/:id" element={<ArtworkDetailPage />} />
+      <Route path="login" element={<LoginPage />} />
+      <Route path="register" element={<RegisterPage />} />
+      <Route path="cart" element={<CartPage />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/account" element={<AccountPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/:id" element={<OrderDetailPage />} />
+        <Route path="account" element={<AccountPage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="orders" element={<OrdersPage />} />
+        <Route path="orders/:id" element={<OrderDetailPage />} />
       </Route>
       <Route element={<ProtectedRoute role="Admin" />}>
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="orders" replace />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="artworks" element={<AdminArtworksPage />} />

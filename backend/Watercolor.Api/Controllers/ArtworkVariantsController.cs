@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Data;
 using Watercolor.Api.Dtos;
@@ -11,7 +12,7 @@ namespace Watercolor.Api.Controllers;
 [ApiController]
 [Authorize(Roles = Roles.Admin)]
 [Route("api/artworks/{artworkId:int}/variants")]
-public class ArtworkVariantsController(AppDbContext db) : ControllerBase
+public class ArtworkVariantsController(AppDbContext db, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<VariantDto>> Create(int artworkId, VariantRequest request)
@@ -58,7 +59,7 @@ public class ArtworkVariantsController(AppDbContext db) : ControllerBase
         if (await db.OrderItems.AnyAsync(i => i.VariantId == variantId))
             return Problem(
                 statusCode: StatusCodes.Status409Conflict,
-                title: "Siparişi olan seçenek silinemez. Satışı durdurmak için stoğunu 0 yapabilirsiniz.");
+                title: localizer["VariantHasOrders"]);
 
         db.ArtworkVariants.Remove(variant);
         await db.SaveChangesAsync();
@@ -70,18 +71,18 @@ public class ArtworkVariantsController(AppDbContext db) : ControllerBase
     {
         if (variant.Type == VariantType.Original && variant.Stock > 1)
         {
-            ModelState.AddModelError(nameof(variant.Stock), "Orijinal eserin stoğu 0 ya da 1 olabilir.");
+            ModelState.AddModelError(nameof(variant.Stock), localizer["OriginalStockRange"]);
             return ValidationProblem(ModelState);
         }
 
         var siblings = db.ArtworkVariants.Where(v => v.ArtworkId == variant.ArtworkId && v.Id != variant.Id);
 
         if (variant.Type == VariantType.Original && await siblings.AnyAsync(v => v.Type == VariantType.Original))
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Bu eserin zaten bir orijinal seçeneği var.");
+            return Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["OriginalExists"]);
 
         if (await siblings.AnyAsync(v =>
                 v.Type == variant.Type && v.WidthCm == variant.WidthCm && v.HeightCm == variant.HeightCm))
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Bu türde ve ölçüde bir seçenek zaten var.");
+            return Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["VariantExists"]);
 
         return null;
     }

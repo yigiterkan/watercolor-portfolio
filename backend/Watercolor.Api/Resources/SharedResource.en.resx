@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TooManyRequests" xml:space="preserve">
+    <value>Too many attempts. Please try again in a minute.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Incorrect email or password.</value>
+  </data>
+  <data name="AccountLocked" xml:space="preserve">
+    <value>Too many failed attempts. The account is locked for 15 minutes.</value>
+  </data>
+  <data name="ArtworkHasOrders" xml:space="preserve">
+    <value>An artwork that has orders cannot be deleted.</value>
+  </data>
+  <data name="ImageEmptyOrTooLarge" xml:space="preserve">
+    <value>The image cannot be empty and can be at most 5 MB.</value>
+  </data>
+  <data name="ImageTypeNotAllowed" xml:space="preserve">
+    <value>Only JPEG, PNG or WebP images can be uploaded.</value>
+  </data>
+  <data name="ImageUnreadable" xml:space="preserve">
+    <value>The image could not be read or its resolution is too high.</value>
+  </data>
+  <data name="VariantHasOrders" xml:space="preserve">
+    <value>An option that has orders cannot be deleted. Set its stock to 0 to stop selling it.</value>
+  </data>
+  <data name="OriginalStockRange" xml:space="preserve">
+    <value>An original’s stock can only be 0 or 1.</value>
+  </data>
+  <data name="OriginalExists" xml:space="preserve">
+    <value>This artwork already has an original option.</value>
+  </data>
+  <data name="VariantExists" xml:space="preserve">
+    <value>An option of this type and size already exists.</value>
+  </data>
+  <data name="DuplicateOrderItem" xml:space="preserve">
+    <value>The same option cannot appear in more than one item.</value>
+  </data>
+  <data name="CartItemNotFound" xml:space="preserve">
+    <value>One of the items in the cart was not found.</value>
+  </data>
+  <data name="InsufficientStock" xml:space="preserve">
+    <value>Not enough stock for '{0}' ({1}).</value>
+  </data>
+  <data name="VariantOriginal" xml:space="preserve">
+    <value>original</value>
+  </data>
+  <data name="VariantPrint" xml:space="preserve">
+    <value>{0} × {1} cm print</value>
+  </data>
+  <data name="PaymentNotAwaited" xml:space="preserve">
+    <value>This order has already been paid or has been cancelled.</value>
+  </data>
+  <data name="PaymentExpired" xml:space="preserve">
+    <value>The payment time has run out; the order will be cancelled shortly.</value>
+  </data>
+  <data name="PaymentPageFailed" xml:space="preserve">
+    <value>The payment page could not be opened. Please try again shortly.</value>
+  </data>
+  <data name="CancelRefundFailed" xml:space="preserve">
+    <value>The order could not be cancelled because the refund failed. Please contact us.</value>
+  </data>
+  <data name="CancelNotAllowed" xml:space="preserve">
+    <value>This order can no longer be cancelled. Please contact us about confirmed orders.</value>
+  </data>
+  <data name="InvalidStatusChange" xml:space="preserve">
+    <value>The order cannot move from '{0}' to '{1}'.</value>
+  </data>
+  <data name="AdminRefundFailed" xml:space="preserve">
+    <value>The order was not cancelled because the payment could not be refunded.</value>
+  </data>
+  <data name="OrderChanged" xml:space="preserve">
+    <value>The order was changed in the meantime.</value>
+  </data>
+</root>

@@ -48,6 +48,9 @@ public class PaymentService(
         return new(StartPaymentStatus.Started, start.PaymentPageUrl);
     }
 
+    public Task<string?> GetLanguageAsync(int orderId, CancellationToken cancellationToken) =>
+        db.Orders.Where(o => o.Id == orderId).Select(o => o.Language).FirstOrDefaultAsync(cancellationToken);
+
     // Ödeme sayfasından dönüşte ve süre aşımı kontrolünde çağrılır. Birden fazla çağrılması zararsızdır.
     public async Task<int?> CompleteAsync(string token, CancellationToken cancellationToken)
     {

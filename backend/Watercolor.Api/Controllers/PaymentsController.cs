@@ -23,7 +23,8 @@ public class PaymentsController(PaymentService payments, IPaymentGateway gateway
         if (orderId is null) return Redirect($"{FrontendUrl}/orders?payment=failed");
 
         var paid = (await gateway.CheckAsync(token!, cancellationToken)).Paid;
-        return Redirect($"{FrontendUrl}/orders/{orderId}?payment={(paid ? "success" : "failed")}");
+        var prefix = await payments.GetLanguageAsync(orderId.Value, cancellationToken) == "en" ? "/en" : "";
+        return Redirect($"{FrontendUrl}{prefix}/orders/{orderId}?payment={(paid ? "success" : "failed")}");
     }
 
     [HttpGet("fake/{token}")]

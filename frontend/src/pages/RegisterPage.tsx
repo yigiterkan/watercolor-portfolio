@@ -6,11 +6,11 @@ import MuiLink from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { useLocation } from 'react-router'
 import { ApiError } from '../api/client.ts'
 import { useAuth } from '../auth/AuthContext.ts'
-
-const PASSWORD_HINT = 'En az 6 karakter; büyük harf, küçük harf, rakam ve özel karakter içermeli.'
+import { useI18n, useNavigate } from '../i18n/index.ts'
+import { Link, Navigate } from '../i18n/navigation.tsx'
 
 // Backend'deki Identity şifre kurallarının aynısı.
 function isPasswordValid(password: string) {
@@ -24,6 +24,7 @@ function isPasswordValid(password: string) {
 }
 
 function RegisterPage() {
+  const { t } = useI18n()
   const { user, register } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -59,9 +60,9 @@ function RegisterPage() {
       } else if (err instanceof ApiError && err.status === 429) {
         setError(err.message)
       } else if (err instanceof ApiError && err.status === 400) {
-        setError('Bilgiler geçersiz. Lütfen alanları kontrol edin.')
+        setError(t.auth.invalidData)
       } else {
-        setError('Kayıt yapılamadı. Lütfen daha sonra tekrar deneyin.')
+        setError(t.auth.registerFailed)
       }
       setSubmitting(false)
     }
@@ -71,22 +72,22 @@ function RegisterPage() {
     <Container maxWidth="xs" disableGutters>
       <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
         <Typography variant="h4" component="h1">
-          Kayıt ol
+          {t.auth.registerTitle}
         </Typography>
         {error && <Alert severity="error">{error}</Alert>}
         <TextField
-          label="Ad soyad"
+          label={t.auth.fullName}
           autoComplete="name"
           required
           autoFocus
           value={fullName}
           onChange={(event) => setFullName(event.target.value)}
           error={fullNameError}
-          helperText={fullNameError ? 'Ad soyad gerekli.' : undefined}
+          helperText={fullNameError ? t.auth.fullNameRequired : undefined}
           slotProps={{ htmlInput: { maxLength: 100 } }}
         />
         <TextField
-          label="E-posta"
+          label={t.auth.email}
           type="email"
           autoComplete="email"
           required
@@ -96,31 +97,25 @@ function RegisterPage() {
             setEmailTaken(false)
           }}
           error={emailInvalid || emailTaken}
-          helperText={
-            emailTaken
-              ? 'Bu e-posta zaten kayıtlı.'
-              : emailInvalid
-                ? 'Geçerli bir e-posta girin.'
-                : undefined
-          }
+          helperText={emailTaken ? t.auth.emailTaken : emailInvalid ? t.auth.emailInvalid : undefined}
         />
         <TextField
-          label="Şifre"
+          label={t.auth.password}
           type="password"
           autoComplete="new-password"
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           error={passwordError}
-          helperText={PASSWORD_HINT}
+          helperText={t.auth.passwordHint}
         />
         <Button type="submit" variant="contained" size="large" disabled={submitting}>
-          {submitting ? 'Kayıt yapılıyor…' : 'Kayıt ol'}
+          {submitting ? t.auth.registering : t.auth.registerTitle}
         </Button>
         <Typography variant="body2">
-          Zaten hesabın var mı?{' '}
+          {t.auth.haveAccount}{' '}
           <MuiLink component={Link} to="/login" state={location.state}>
-            Giriş yap
+            {t.auth.loginTitle}
           </MuiLink>
         </Typography>
       </Stack>

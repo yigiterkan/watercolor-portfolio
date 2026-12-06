@@ -1,5 +1,5 @@
 export const GALLERY_LINKS = [
-  { label: 'Galeri', to: '/', type: null },
-  { label: 'Orijinaller', to: '/?type=Original', type: 'Original' },
-  { label: 'Baskılar', to: '/?type=Print', type: 'Print' },
+  { key: 'gallery', to: '/', type: null },
+  { key: 'originals', to: '/?type=Original', type: 'Original' },
+  { key: 'prints', to: '/?type=Print', type: 'Print' },
 ] as const

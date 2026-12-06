@@ -1,6 +1,6 @@
 import Chip from '@mui/material/Chip'
 import type { OrderStatus } from '../api/orders.ts'
-import { ORDER_STATUS_LABELS } from '../utils/orderStatus.ts'
+import { useI18n } from '../i18n/index.ts'
 
 const COLORS: Record<OrderStatus, 'default' | 'info' | 'warning' | 'success' | 'error'> = {
   AwaitingPayment: 'warning',
@@ -12,9 +12,10 @@ const COLORS: Record<OrderStatus, 'default' | 'info' | 'warning' | 'success' | '
 }
 
 function OrderStatusChip({ status }: { status: OrderStatus }) {
+  const { t } = useI18n()
   return (
     <Chip
-      label={ORDER_STATUS_LABELS[status] ?? status}
+      label={t.orderStatus[status] ?? status}
       color={COLORS[status] ?? 'default'}
       variant={status === 'AwaitingPayment' ? 'outlined' : 'filled'}
       size="small"

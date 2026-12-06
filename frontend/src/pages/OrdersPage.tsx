@@ -6,13 +6,14 @@ import CardActionArea from '@mui/material/CardActionArea'
 import CardContent from '@mui/material/CardContent'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
 import { getMyOrders, type Order } from '../api/orders.ts'
 import Loading from '../components/Loading.tsx'
 import OrderStatusChip from '../components/OrderStatusChip.tsx'
-import { formatDate, formatPrice } from '../utils/format.ts'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 
 function OrdersPage() {
+  const { t, formatDate, formatPrice, localized } = useI18n()
   const [orders, setOrders] = useState<Order[] | null>(null)
   const [error, setError] = useState(false)
 
@@ -22,19 +23,19 @@ function OrdersPage() {
       .catch(() => setError(true))
   }, [])
 
-  if (error) return <Alert severity="error">Siparişler yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+  if (error) return <Alert severity="error">{t.orders.loadError}</Alert>
   if (!orders) return <Loading />
 
   return (
     <>
       <Typography variant="h4" component="h1" gutterBottom>
-        Siparişlerim
+        {t.orders.title}
       </Typography>
       {orders.length === 0 ? (
         <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-          <Typography color="text.secondary">Henüz siparişiniz yok.</Typography>
+          <Typography color="text.secondary">{t.orders.empty}</Typography>
           <Button component={Link} to="/" variant="contained">
-            Galeriye göz at
+            {t.common.browseGallery}
           </Button>
         </Stack>
       ) : (
@@ -45,7 +46,7 @@ function OrdersPage() {
                 <CardContent>
                   <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
                     <Typography variant="h6" component="h2">
-                      Sipariş #{order.id}
+                      {t.common.order(order.id)}
                     </Typography>
                     <OrderStatusChip status={order.status} />
                   </Stack>
@@ -53,7 +54,7 @@ function OrdersPage() {
                     {formatDate(order.createdAt)}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" noWrap sx={{ mt: 1 }}>
-                    {order.items.map((item) => item.title).join(', ')}
+                    {order.items.map((item) => localized(item.title, item.titleEn)).join(', ')}
                   </Typography>
                   <Typography sx={{ mt: 1, fontWeight: 500 }}>{formatPrice(order.totalPrice)}</Typography>
                 </CardContent>

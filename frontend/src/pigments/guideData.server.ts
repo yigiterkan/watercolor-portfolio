@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { LANGS, localizePath } from '../i18n/paths.ts'
 import {
   isExcludedFromGuide,
   isWhite,
@@ -97,6 +98,10 @@ export function pigmentDetail(slug: string) {
   }
 }
 
-export function prerenderPaths() {
+export function guidePaths() {
   return ['/pigments', ...loadGuide().pigments.map((p) => `/pigments/${p.slug}`)]
+}
+
+export function prerenderPaths() {
+  return guidePaths().flatMap((path) => LANGS.map((lang) => localizePath(path, lang)))
 }

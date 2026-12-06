@@ -1,4 +1,6 @@
 import { loadSession } from '../auth/storage.ts'
+import { MESSAGES } from '../i18n/index.ts'
+import { langFromPath } from '../i18n/paths.ts'
 
 export type PagedResult<T> = {
   items: T[]
@@ -31,7 +33,8 @@ type RequestOptions = {
 
 export async function apiFetch<T>(path: string, { method = 'GET', body }: RequestOptions = {}): Promise<T> {
   const token = loadSession()?.token
-  const headers: Record<string, string> = {}
+  const lang = langFromPath(window.location.pathname)
+  const headers: Record<string, string> = { 'Accept-Language': lang }
   // FormData (dosya yükleme) için Content-Type'ı tarayıcı kendisi ayarlar.
   const isForm = body instanceof FormData
   if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
@@ -47,7 +50,7 @@ export async function apiFetch<T>(path: string, { method = 'GET', body }: Reques
     if (res.status === 401 && token) unauthorizedHandler?.()
 
     const problem = await res.json().catch(() => null)
-    throw new ApiError(res.status, problem?.title ?? `İstek başarısız (${res.status})`, problem?.errors)
+    throw new ApiError(res.status, problem?.title ?? MESSAGES[lang].common.requestFailed(res.status), problem?.errors)
   }
 
   if (res.status === 204) return undefined as T

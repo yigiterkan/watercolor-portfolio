@@ -1,12 +1,16 @@
+using System.Globalization;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Localization;
 using Microsoft.IdentityModel.Tokens;
+using Watercolor.Api;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Data;
 using Watercolor.Api.Hubs;
@@ -100,11 +104,13 @@ builder.Services.AddRateLimiter(options =>
             new ProblemDetails
             {
                 Status = StatusCodes.Status429TooManyRequests,
-                Title = "Çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.",
+                Title = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>()["TooManyRequests"],
             },
             cancellationToken);
     };
 });
+
+builder.Services.AddLocalization();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -136,6 +142,15 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+var uiCultures = new[] { new CultureInfo("tr"), new CultureInfo("en") };
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(CultureInfo.InvariantCulture, uiCultures[0]),
+    SupportedCultures = [CultureInfo.InvariantCulture],
+    SupportedUICultures = uiCultures,
+    RequestCultureProviders = [new AcceptLanguageHeaderRequestCultureProvider()],
+});
 
 var uploadsRoot = LocalImageStorage.GetRoot(app.Environment);
 Directory.CreateDirectory(uploadsRoot);

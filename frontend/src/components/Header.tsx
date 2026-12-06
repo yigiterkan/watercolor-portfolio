@@ -15,22 +15,26 @@ import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useLocation, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/AuthContext.ts'
 import { useCart } from '../cart/CartContext.ts'
+import { useI18n, useNavigate, usePagePath } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
+import { localizePath, stripLang } from '../i18n/paths.ts'
 import { SERIF_FONT } from '../theme.ts'
 import { GALLERY_LINKS } from './navigation.ts'
 
 const CONTENT_WIDTH = 1040
 
 function Brand() {
+  const { t } = useI18n()
   return (
     <Stack
       component={Link}
       to="/"
       direction="row"
       spacing={{ xs: 1.5, md: 2 }}
-      aria-label="Suluboya Galerisi ana sayfa"
+      aria-label={t.site.homeLabel}
       sx={{ alignItems: 'center', color: 'inherit', textDecoration: 'none', minWidth: 0 }}
     >
       <Typography
@@ -56,7 +60,7 @@ function Brand() {
             textTransform: 'uppercase',
           }}
         >
-          Suluboya Galerisi
+          {t.site.name}
         </Typography>
         <Typography
           sx={{
@@ -67,18 +71,38 @@ function Brand() {
             textTransform: 'uppercase',
           }}
         >
-          Orijinal eserler ve baskılar
+          {t.site.tagline}
         </Typography>
       </Box>
     </Stack>
   )
 }
 
+function LanguageLink({ color }: { color: 'primary' | 'inherit' }) {
+  const { lang, t } = useI18n()
+  const { pathname, search } = useLocation()
+  const target = lang === 'tr' ? 'en' : 'tr'
+  return (
+    <Button
+      component={RouterLink}
+      to={localizePath(stripLang(pathname), target) + search}
+      lang={target}
+      hrefLang={target}
+      aria-label={t.language.switchToLabel}
+      color={color}
+      sx={{ textTransform: 'none', minWidth: 0 }}
+    >
+      {t.language.switchTo}
+    </Button>
+  )
+}
+
 function Header() {
+  const { t } = useI18n()
   const { user, isAdmin, logout } = useAuth()
   const { count, clear: clearCart } = useCart()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const pathname = usePagePath()
   const [searchParams] = useSearchParams()
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -95,9 +119,9 @@ function Header() {
   }
 
   const pageLinks = [
-    { label: 'Pigment Rehberi', to: '/pigments' },
-    ...(user ? [{ label: 'Siparişlerim', to: '/orders' }] : []),
-    ...(isAdmin ? [{ label: 'Yönetim', to: '/admin' }] : []),
+    { label: t.nav.pigmentGuide, to: '/pigments' },
+    ...(user ? [{ label: t.nav.myOrders, to: '/orders' }] : []),
+    ...(isAdmin ? [{ label: t.nav.admin, to: '/admin' }] : []),
   ]
 
   const cartButton = (
@@ -105,7 +129,7 @@ function Header() {
       component={Link}
       to="/cart"
       color="inherit"
-      aria-label={count > 0 ? `Sepet, ${count} ürün` : 'Sepet'}
+      aria-label={count > 0 ? t.nav.cartWithCount(count) : t.nav.cart}
     >
       <Badge badgeContent={count} color="error">
         <ShoppingCartIcon />
@@ -159,42 +183,43 @@ function Header() {
               </Button>
               <Menu anchorEl={menuAnchor} open={menuAnchor !== null} onClose={closeMenu}>
                 <MenuItem component={Link} to="/account" onClick={closeMenu}>
-                  Hesabım
+                  {t.nav.account}
                 </MenuItem>
                 <MenuItem component={Link} to="/orders" onClick={closeMenu}>
-                  Siparişlerim
+                  {t.nav.myOrders}
                 </MenuItem>
                 {isAdmin && (
                   <MenuItem component={Link} to="/admin" onClick={closeMenu}>
-                    Yönetim paneli
+                    {t.nav.adminPanel}
                   </MenuItem>
                 )}
-                <MenuItem onClick={handleLogout}>Çıkış yap</MenuItem>
+                <MenuItem onClick={handleLogout}>{t.nav.logout}</MenuItem>
               </Menu>
             </>
           ) : (
             <>
               <Button component={Link} to="/login">
-                Giriş yap
+                {t.nav.login}
               </Button>
               <Button component={Link} to="/register">
-                Kayıt ol
+                {t.nav.register}
               </Button>
             </>
           )}
+          <LanguageLink color="primary" />
           {cartButton}
         </Stack>
       </Stack>
 
       <Box
         component="nav"
-        aria-label="Ana menü"
+        aria-label={t.nav.mainMenu}
         sx={{ display: { xs: 'none', md: 'block' }, borderTop: 1, borderBottom: 1, borderColor: 'divider' }}
       >
         <Stack direction="row" sx={{ maxWidth: CONTENT_WIDTH, mx: 'auto', px: 1 }}>
           {GALLERY_LINKS.map((link) => (
-            <Button key={link.label} component={Link} to={link.to} sx={navLinkSx(currentType === link.type)}>
-              {link.label}
+            <Button key={link.key} component={Link} to={link.to} sx={navLinkSx(currentType === link.type)}>
+              {t.nav[link.key]}
             </Button>
           ))}
           {pageLinks.map((link) => (
@@ -220,22 +245,27 @@ function Header() {
           color="inherit"
           startIcon={<MenuIcon />}
           onClick={() => setDrawerOpen(true)}
-          aria-label="Menüyü aç"
+          aria-label={t.nav.openMenu}
           sx={{ fontSize: '1rem', py: 1.25 }}
         >
-          Menü
+          {t.nav.menu}
         </Button>
-        {cartButton}
+        <Box>
+          <LanguageLink color="inherit" />
+          {cartButton}
+        </Box>
       </Stack>
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)}>
         <Box sx={{ width: 280 }} role="presentation">
-          <Typography sx={{ px: 2, pt: 2, pb: 1, color: 'text.secondary', fontSize: '0.8rem', letterSpacing: '0.08em' }}>
-            MENÜ
+          <Typography
+            sx={{ px: 2, pt: 2, pb: 1, color: 'text.secondary', fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+          >
+            {t.nav.menu}
           </Typography>
           <List onClick={() => setDrawerOpen(false)}>
             {GALLERY_LINKS.map((link) => (
-              <ListItemButton key={link.label} component={Link} to={link.to} selected={currentType === link.type}>
-                <ListItemText primary={link.label} />
+              <ListItemButton key={link.key} component={Link} to={link.to} selected={currentType === link.type}>
+                <ListItemText primary={t.nav[link.key]} />
               </ListItemButton>
             ))}
             {pageLinks.map((link) => (
@@ -249,19 +279,19 @@ function Header() {
             {user ? (
               <>
                 <ListItemButton component={Link} to="/account" onClick={() => setDrawerOpen(false)}>
-                  <ListItemText primary="Hesabım" secondary={user.fullName} />
+                  <ListItemText primary={t.nav.account} secondary={user.fullName} />
                 </ListItemButton>
                 <ListItemButton onClick={handleLogout}>
-                  <ListItemText primary="Çıkış yap" />
+                  <ListItemText primary={t.nav.logout} />
                 </ListItemButton>
               </>
             ) : (
               <>
                 <ListItemButton component={Link} to="/login" onClick={() => setDrawerOpen(false)}>
-                  <ListItemText primary="Giriş yap" />
+                  <ListItemText primary={t.nav.login} />
                 </ListItemButton>
                 <ListItemButton component={Link} to="/register" onClick={() => setDrawerOpen(false)}>
-                  <ListItemText primary="Kayıt ol" />
+                  <ListItemText primary={t.nav.register} />
                 </ListItemButton>
               </>
             )}

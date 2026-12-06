@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TooManyRequests" xml:space="preserve">
+    <value>Çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>E-posta veya şifre hatalı.</value>
+  </data>
+  <data name="AccountLocked" xml:space="preserve">
+    <value>Çok fazla hatalı deneme yapıldı. Hesap 15 dakikalığına kilitlendi.</value>
+  </data>
+  <data name="ArtworkHasOrders" xml:space="preserve">
+    <value>Siparişi olan eser silinemez.</value>
+  </data>
+  <data name="ImageEmptyOrTooLarge" xml:space="preserve">
+    <value>Görsel boş olamaz ve en fazla 5 MB olabilir.</value>
+  </data>
+  <data name="ImageTypeNotAllowed" xml:space="preserve">
+    <value>Yalnızca JPEG, PNG veya WebP görseller yüklenebilir.</value>
+  </data>
+  <data name="ImageUnreadable" xml:space="preserve">
+    <value>Görsel okunamadı ya da çözünürlüğü çok yüksek.</value>
+  </data>
+  <data name="VariantHasOrders" xml:space="preserve">
+    <value>Siparişi olan seçenek silinemez. Satışı durdurmak için stoğunu 0 yapabilirsiniz.</value>
+  </data>
+  <data name="OriginalStockRange" xml:space="preserve">
+    <value>Orijinal eserin stoğu 0 ya da 1 olabilir.</value>
+  </data>
+  <data name="OriginalExists" xml:space="preserve">
+    <value>Bu eserin zaten bir orijinal seçeneği var.</value>
+  </data>
+  <data name="VariantExists" xml:space="preserve">
+    <value>Bu türde ve ölçüde bir seçenek zaten var.</value>
+  </data>
+  <data name="DuplicateOrderItem" xml:space="preserve">
+    <value>Aynı seçenek birden fazla kalemde yer alamaz.</value>
+  </data>
+  <data name="CartItemNotFound" xml:space="preserve">
+    <value>Sepetteki eserlerden biri bulunamadı.</value>
+  </data>
+  <data name="InsufficientStock" xml:space="preserve">
+    <value>'{0}' ({1}) için yeterli stok yok.</value>
+  </data>
+  <data name="VariantOriginal" xml:space="preserve">
+    <value>orijinal</value>
+  </data>
+  <data name="VariantPrint" xml:space="preserve">
+    <value>{0} × {1} cm baskı</value>
+  </data>
+  <data name="PaymentNotAwaited" xml:space="preserve">
+    <value>Bu siparişin ödemesi zaten alınmış ya da sipariş iptal edilmiş.</value>
+  </data>
+  <data name="PaymentExpired" xml:space="preserve">
+    <value>Ödeme süresi doldu; sipariş kısa süre içinde iptal edilecek.</value>
+  </data>
+  <data name="PaymentPageFailed" xml:space="preserve">
+    <value>Ödeme sayfası açılamadı. Lütfen biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="CancelRefundFailed" xml:space="preserve">
+    <value>İade yapılamadığı için sipariş iptal edilemedi. Lütfen bizimle iletişime geçin.</value>
+  </data>
+  <data name="CancelNotAllowed" xml:space="preserve">
+    <value>Bu sipariş artık iptal edilemez. Onaylanmış siparişler için bizimle iletişime geçin.</value>
+  </data>
+  <data name="InvalidStatusChange" xml:space="preserve">
+    <value>Sipariş '{0}' durumundan '{1}' durumuna geçirilemez.</value>
+  </data>
+  <data name="AdminRefundFailed" xml:space="preserve">
+    <value>Ödeme iade edilemediği için sipariş iptal edilmedi.</value>
+  </data>
+  <data name="OrderChanged" xml:space="preserve">
+    <value>Sipariş bu arada güncellenmiş.</value>
+  </data>
+</root>

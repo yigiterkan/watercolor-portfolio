@@ -7,6 +7,7 @@ public record OrderItemDto(
     int VariantId,
     int ArtworkId,
     string Title,
+    string? TitleEn,
     string? ImageUrl,
     VariantType VariantType,
     int WidthCm,

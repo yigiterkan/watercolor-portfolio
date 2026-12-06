@@ -1,7 +1,9 @@
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Data;
 using Watercolor.Api.Dtos;
@@ -13,7 +15,7 @@ namespace Watercolor.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/[controller]")]
-public class OrdersController(AppDbContext db, PaymentService payments) : ControllerBase
+public class OrdersController(AppDbContext db, PaymentService payments, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<OrderDto>>> GetMine()
@@ -49,7 +51,7 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
         var variantIds = request.Items.Select(i => i.VariantId).ToList();
         if (variantIds.Distinct().Count() != variantIds.Count)
         {
-            ModelState.AddModelError(nameof(request.Items), "Aynı seçenek birden fazla kalemde yer alamaz.");
+            ModelState.AddModelError(nameof(request.Items), localizer["DuplicateOrderItem"]);
             return ValidationProblem(ModelState);
         }
 
@@ -61,9 +63,11 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
 
         if (variants.Count != variantIds.Count)
         {
-            ModelState.AddModelError(nameof(request.Items), "Sepetteki eserlerden biri bulunamadı.");
+            ModelState.AddModelError(nameof(request.Items), localizer["CartItemNotFound"]);
             return ValidationProblem(ModelState);
         }
+
+        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "tr";
 
         await using var transaction = await db.Database.BeginTransactionAsync();
 
@@ -79,7 +83,7 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
                 var variant = variants[item.VariantId];
                 return Problem(
                     statusCode: StatusCodes.Status409Conflict,
-                    title: $"'{variant.Artwork.Title}' ({Describe(variant)}) için yeterli stok yok.");
+                    title: localizer["InsufficientStock", language == "en" ? variant.Artwork.TitleEn ?? variant.Artwork.Title : variant.Artwork.Title, Describe(variant)]);
             }
         }
 
@@ -87,6 +91,7 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
         {
             UserId = User.GetUserId()!,
             Status = OrderStatus.AwaitingPayment,
+            Language = language,
             ShippingAddress = request.ShippingAddress.Trim(),
             ShippingCity = request.ShippingCity.Trim(),
             CreatedAt = DateTime.UtcNow,
@@ -100,6 +105,7 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
                         Quantity = i.Quantity,
                         UnitPrice = variant.Price,
                         ArtworkTitle = variant.Artwork.Title,
+                        ArtworkTitleEn = variant.Artwork.TitleEn,
                         VariantType = variant.Type,
                         WidthCm = variant.WidthCm,
                         HeightCm = variant.HeightCm,
@@ -126,9 +132,9 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
         {
             StartPaymentStatus.Started => new StartPaymentResponse(result.PaymentPageUrl!),
             StartPaymentStatus.NotFound => NotFound(),
-            StartPaymentStatus.NotAwaitingPayment => Problem(statusCode: StatusCodes.Status409Conflict, title: "Bu siparişin ödemesi zaten alınmış ya da sipariş iptal edilmiş."),
-            StartPaymentStatus.Expired => Problem(statusCode: StatusCodes.Status409Conflict, title: "Ödeme süresi doldu; sipariş kısa süre içinde iptal edilecek."),
-            _ => Problem(statusCode: StatusCodes.Status502BadGateway, title: "Ödeme sayfası açılamadı. Lütfen biraz sonra tekrar deneyin."),
+            StartPaymentStatus.NotAwaitingPayment => Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["PaymentNotAwaited"]),
+            StartPaymentStatus.Expired => Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["PaymentExpired"]),
+            _ => Problem(statusCode: StatusCodes.Status502BadGateway, title: localizer["PaymentPageFailed"]),
         };
     }
 
@@ -143,8 +149,8 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
         {
             CancelStatus.Cancelled => WithExpiry(await db.Orders.Where(o => o.Id == id).Select(ToDto).FirstAsync(cancellationToken)),
             CancelStatus.NotFound => NotFound(),
-            CancelStatus.RefundFailed => Problem(statusCode: StatusCodes.Status502BadGateway, title: "İade yapılamadığı için sipariş iptal edilemedi. Lütfen bizimle iletişime geçin."),
-            _ => Problem(statusCode: StatusCodes.Status409Conflict, title: "Bu sipariş artık iptal edilemez. Onaylanmış siparişler için bizimle iletişime geçin."),
+            CancelStatus.RefundFailed => Problem(statusCode: StatusCodes.Status502BadGateway, title: localizer["CancelRefundFailed"]),
+            _ => Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["CancelNotAllowed"]),
         };
     }
 
@@ -155,8 +161,8 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
             ? order with { PaymentExpiresAt = payments.ExpiresAt(new Order { CreatedAt = order.CreatedAt }) }
             : order;
 
-    private static string Describe(ArtworkVariant v) =>
-        v.Type == VariantType.Original ? "orijinal" : $"{v.WidthCm} × {v.HeightCm} cm baskı";
+    private string Describe(ArtworkVariant v) =>
+        v.Type == VariantType.Original ? localizer["VariantOriginal"] : localizer["VariantPrint", v.WidthCm, v.HeightCm];
 
     private static readonly Expression<Func<Order, OrderDto>> ToDto = o => new OrderDto(
         o.Id,
@@ -172,6 +178,7 @@ public class OrdersController(AppDbContext db, PaymentService payments) : Contro
                 i.VariantId,
                 i.Variant.ArtworkId,
                 i.ArtworkTitle,
+                i.ArtworkTitleEn,
                 i.Variant.Artwork.ThumbnailUrl ?? i.Variant.Artwork.ImageUrl,
                 i.VariantType,
                 i.WidthCm,

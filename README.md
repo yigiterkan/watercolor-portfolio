@@ -6,7 +6,7 @@
 
 A full-stack web shop for selling original watercolor paintings and their prints. Visitors browse the gallery, registered customers order originals or prints in different sizes, and the admin manages artworks, stock and order status.
 
-Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) + EF Core + PostgreSQL** on the backend. The user interface is in Turkish.
+Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) + EF Core + PostgreSQL** on the backend. The site is in Turkish and English.
 
 ## Paintings
 
@@ -32,6 +32,7 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 ## Features
 
 **Visitors**
+- Turkish and English: Turkish pages have no prefix, English pages live under `/en` (`/pigments` ↔ `/en/pigments`), and every page links to its counterpart in the other language
 - Gallery with search, type filter (originals / prints), "in stock only", price sorting and pagination; filters and page live in the URL, so a filtered view can be shared
 - Artwork detail page with all purchase options (the original and prints in different sizes)
 
@@ -50,7 +51,7 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 **Admin**
 - Order list with status filter and pagination; orders move one step at a time: Pending → Confirmed → Shipped → Delivered, and can be cancelled (with refund) before shipping
 - Live notification (SignalR) when a customer places or cancels an order; the order list refreshes by itself
-- Create and edit artworks, upload images, and manage each artwork's purchase options (original and prints) with their own price and stock
+- Create and edit artworks with optional English title and description (the Turkish text is shown when a translation is missing), upload images, and manage each artwork's purchase options (original and prints) with their own price and stock
 
 ## Technical highlights
 
@@ -62,6 +63,7 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 - **Image uploads.** File type is detected from the file's magic bytes rather than its name or `Content-Type`. Each upload is re-encoded with SkiaSharp into a 1600 px WebP and a 640 px thumbnail: phone photos are rotated according to their EXIF orientation, EXIF data such as GPS location is stripped, and oversized images are rejected. Files get random names, are served with `nosniff`, and storage sits behind an `IImageStorage` interface (local disk today, cloud storage later).
 - **Payments without touching card data.** Checkout uses iyzico's hosted Checkout Form, so card numbers never reach this server. The result is always verified with iyzico's API rather than trusted from the browser, and the paid amount and basket are checked against the order. Orders wait in `AwaitingPayment` with their stock reserved; a background job cancels unpaid orders after 30 minutes, but first asks iyzico whether the payment actually went through, so a customer who paid and closed the browser is not cancelled. Cancelling a paid order refunds it (full cancel on the same day, per-item refunds after). The gateway sits behind an `IPaymentGateway` interface; in development without iyzico keys a local test payment page is used instead.
 - **Cancellation without double refunds.** The status check and the switch to `Cancelled` happen in one conditional `UPDATE`, so a customer and an admin cancelling at the same moment return the stock only once.
+- **Two languages without an i18n library.** The language comes from the URL. UI texts live in typed dictionaries (`tr.ts`, and `en.ts` which must match its type), the same route modules are mounted under `/` and `/en`, and a small `Link`/`Navigate`/`useNavigate` wrapper adds the `/en` prefix, so pages link with plain paths like `/cart`. The API client sends `Accept-Language`; the backend returns its messages from `.resx` resources (a test checks both languages have the same keys and placeholders) while number and date formatting stay culture-invariant. An order remembers its language, so the iyzico form and the return from payment use it. Pre-rendered pages get `lang`, translated meta tags, canonical and `hreflang` links, and the sitemap lists both languages.
 - **Real-time admin notifications.** An admin-only SignalR hub authenticates with the same JWT (passed as `access_token` for WebSockets); a failed notification never fails the order itself.
 - **REST API design.** Nested resources (`/api/artworks/{id}/variants`), query-string filtering and sorting, pagination on admin orders, and `ProblemDetails` error responses.
 - **Data migration.** Moving from per-artwork prices to variants was done with a hand-written EF Core migration that copies existing data before dropping the old columns.
@@ -90,6 +92,7 @@ backend/
     Payments/        Payment gateway (iyzico + development test page), payment flow, expiry job
     Hubs/            SignalR hub for admin notifications
     Pigments/        Pigment data import and paint matching rules
+    Resources/       API messages in Turkish (default) and English
     Migrations/      EF Core migrations
 frontend/
   src/
@@ -97,10 +100,11 @@ frontend/
     auth/            Session state and storage
     cart/            Cart state
     components/      Shared UI (header, cards, protected route…)
+    i18n/            Turkish and English dictionaries, language-aware links
     pages/           Public, customer and admin pages
     routes/          Pre-rendered route modules (pigment guide)
     pigments/        Pigment guide components and build-time data reader
-  Watercolor.Api.Tests/  Unit tests (matching rules, pigment codes, data files)
+  Watercolor.Api.Tests/  Unit tests (matching rules, pigment codes, data files, translations)
 data/pigments/       Pigment data: one JSON file per brand plus the pigment list
 docs/screenshots/    Screenshots used in this README
 ```
@@ -174,7 +178,7 @@ npm run dev
 
 Open `http://localhost:5173`. The Vite dev server proxies `/api`, `/uploads` and the `/hubs` WebSocket to the backend.
 
-`npm run build` writes the site to `frontend/build/client`. The pigment pages are pre-rendered from `data/pigments` (no API needed at build time); set `VITE_SITE_URL` (for example `https://example.com`) to also produce canonical links, `sitemap.xml` and `robots.txt`. The web server must serve `<path>/index.html` for pre-rendered pages, answer missing `*.data` files with 404, and fall back to `index.html` for every other unknown path.
+`npm run build` writes the site to `frontend/build/client`. The pigment pages are pre-rendered in both languages from `data/pigments` (no API needed at build time); set `VITE_SITE_URL` (for example `https://example.com`) to also produce canonical links, `sitemap.xml` and `robots.txt`. The web server must serve `<path>/index.html` for pre-rendered pages, answer missing `*.data` files with 404, and fall back to `index.html` for every other unknown path.
 
 ## API overview
 

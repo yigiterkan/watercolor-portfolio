@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Localization;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Dtos;
 using Watercolor.Api.Models;
@@ -10,7 +11,7 @@ namespace Watercolor.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AuthController(UserManager<AppUser> userManager, TokenService tokenService) : ControllerBase
+public class AuthController(UserManager<AppUser> userManager, TokenService tokenService, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
     [EnableRateLimiting(RateLimitPolicies.Auth)]
     [HttpPost("register")]
@@ -71,12 +72,12 @@ public class AuthController(UserManager<AppUser> userManager, TokenService token
     }
 
     private ObjectResult InvalidCredentials() =>
-        Problem(statusCode: StatusCodes.Status401Unauthorized, title: "E-posta veya şifre hatalı.");
+        Problem(statusCode: StatusCodes.Status401Unauthorized, title: localizer["InvalidCredentials"]);
 
     private ObjectResult LockedOut() =>
         Problem(
             statusCode: StatusCodes.Status429TooManyRequests,
-            title: "Çok fazla hatalı deneme yapıldı. Hesap 15 dakikalığına kilitlendi.");
+            title: localizer["AccountLocked"]);
 
     private async Task<AuthResponse> CreateAuthResponse(AppUser user)
     {

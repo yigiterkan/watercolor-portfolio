@@ -21,29 +21,9 @@ import type { PagedResult } from '../api/client.ts'
 import ShowcaseHero from '../components/ShowcaseHero.tsx'
 import ArtworkCard from '../components/ArtworkCard.tsx'
 import Loading from '../components/Loading.tsx'
+import { useI18n } from '../i18n/index.ts'
 
 const PAGE_SIZE = 12
-
-const SORT_LABELS: Record<ArtworkSort, string> = {
-  Newest: 'En yeni',
-  PriceAsc: 'Fiyat: düşükten yükseğe',
-  PriceDesc: 'Fiyat: yüksekten düşüğe',
-}
-
-const HEADINGS: Record<VariantType | 'all', { title: string; intro: string }> = {
-  all: {
-    title: 'Suluboya Eserleri',
-    intro: 'Manzaralardan şehir köşelerine, her biri elde boyanmış suluboya eserler. Orijinalleri tek adettir; seçili eserlerin farklı ölçülerde baskıları da mevcuttur.',
-  },
-  Original: {
-    title: 'Orijinal Eserler',
-    intro: 'Her orijinal eser tek adettir; satıldığında galeriden "Orijinal satıldı" olarak işaretlenir.',
-  },
-  Print: {
-    title: 'Baskılar',
-    intro: 'Sevdiğiniz eserlerin farklı ölçülerde, kaliteli kâğıda basılmış reprodüksiyonları.',
-  },
-}
 
 function parseType(value: string | null): VariantType | null {
   return value === 'Original' || value === 'Print' ? value : null
@@ -54,6 +34,7 @@ function parseSort(value: string | null): ArtworkSort {
 }
 
 function GalleryPage() {
+  const { t } = useI18n()
   // Filtreler adres çubuğunda tutulur (paylaşılabilir, geri tuşu çalışır): /?q=kule&type=Print&inStock=1
   const [searchParams, setSearchParams] = useSearchParams()
   const search = searchParams.get('q') ?? ''
@@ -116,7 +97,7 @@ function GalleryPage() {
     }
   }, [search, type, inStock, sort, page])
 
-  const heading = HEADINGS[type ?? 'all']
+  const heading = t.gallery.headings[type ?? 'all']
 
   return (
     <>
@@ -138,11 +119,11 @@ function GalleryPage() {
       >
         <TextField
           size="small"
-          placeholder="Eser ara"
+          placeholder={t.gallery.search}
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
           slotProps={{
-            htmlInput: { 'aria-label': 'Eser ara', maxLength: 100 },
+            htmlInput: { 'aria-label': t.gallery.search, maxLength: 100 },
             input: {
               startAdornment: (
                 <InputAdornment position="start">
@@ -160,11 +141,11 @@ function GalleryPage() {
           onChange={(_, value: VariantType | 'all' | null) => {
             if (value !== null) updateParams({ type: value === 'all' ? null : value })
           }}
-          aria-label="Tür"
+          aria-label={t.gallery.type}
         >
-          <ToggleButton value="all">Tümü</ToggleButton>
-          <ToggleButton value="Original">Orijinaller</ToggleButton>
-          <ToggleButton value="Print">Baskılar</ToggleButton>
+          <ToggleButton value="all">{t.common.all}</ToggleButton>
+          <ToggleButton value="Original">{t.nav.originals}</ToggleButton>
+          <ToggleButton value="Print">{t.nav.prints}</ToggleButton>
         </ToggleButtonGroup>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -179,20 +160,20 @@ function GalleryPage() {
                 onChange={(event) => updateParams({ inStock: event.target.checked ? '1' : null })}
               />
             }
-            label="Yalnızca satıştakiler"
+            label={t.gallery.inStockOnly}
             sx={{ mr: 0, whiteSpace: 'nowrap' }}
           />
           <TextField
             select
             size="small"
-            label="Sırala"
+            label={t.gallery.sortLabel}
             value={sort}
             onChange={(event) => updateParams({ sort: event.target.value === 'Newest' ? null : event.target.value })}
             sx={{ minWidth: { sm: 220 } }}
           >
-            {(Object.keys(SORT_LABELS) as ArtworkSort[]).map((value) => (
+            {(Object.keys(t.gallery.sort) as ArtworkSort[]).map((value) => (
               <MenuItem key={value} value={value}>
-                {SORT_LABELS[value]}
+                {t.gallery.sort[value]}
               </MenuItem>
             ))}
           </TextField>
@@ -202,24 +183,24 @@ function GalleryPage() {
       <Box sx={{ height: 4, mb: 2 }}>{loading && artworks && <LinearProgress />}</Box>
 
       {error ? (
-        <Alert severity="error">Eserler yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+        <Alert severity="error">{t.gallery.loadError}</Alert>
       ) : !artworks ? (
         <Loading />
       ) : artworks.length === 0 ? (
         <Stack spacing={2} sx={{ alignItems: 'center', py: 6 }}>
           <Typography color="text.secondary">
-            {hasFilters ? 'Aramanıza uygun eser bulunamadı.' : 'Henüz eser eklenmedi.'}
+            {hasFilters ? t.gallery.noResults : t.gallery.empty}
           </Typography>
           {hasFilters && (
             <Button variant="outlined" onClick={() => setSearchParams({}, { replace: true })}>
-              Filtreleri temizle
+              {t.gallery.clearFilters}
             </Button>
           )}
         </Stack>
       ) : (
         <>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }} role="status">
-            {result!.totalCount} eser
+            {t.gallery.count(result!.totalCount)}
           </Typography>
           <Grid container spacing={1.5} sx={{ opacity: loading ? 0.6 : 1, transition: 'opacity 150ms' }}>
             {artworks.map((artwork) => (

@@ -13,6 +13,8 @@ public class Order
     public string ShippingCity { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
 
+    public string Language { get; set; } = "tr";
+
     public string? PaymentToken { get; set; }
     public string? PaymentId { get; set; }
     public DateTime? PaidAt { get; set; }

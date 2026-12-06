@@ -29,16 +29,10 @@ import { ApiError } from '../../api/client.ts'
 import type { OrderStatus } from '../../api/orders.ts'
 import Loading from '../../components/Loading.tsx'
 import OrderStatusChip from '../../components/OrderStatusChip.tsx'
-import { formatDate, formatPrice } from '../../utils/format.ts'
 import { ADMIN_ORDERS_CHANGED } from '../../components/AdminNotifications.tsx'
-import { canAdminCancel, nextOrderStatus, ORDER_STATUS_LABELS, ORDER_STATUSES } from '../../utils/orderStatus.ts'
+import { useI18n } from '../../i18n/index.ts'
+import { canAdminCancel, nextOrderStatus, ORDER_STATUSES } from '../../utils/orderStatus.ts'
 import { variantLabel } from '../../utils/variant.ts'
-
-const NEXT_ACTION_LABELS: Partial<Record<OrderStatus, string>> = {
-  Confirmed: 'Onayla',
-  Shipped: 'Kargoya ver',
-  Delivered: 'Teslim edildi',
-}
 
 const COLUMN_COUNT = 7
 
@@ -50,6 +44,7 @@ type OrderRowProps = {
 }
 
 function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
+  const { t, formatDate, formatPrice } = useI18n()
   const [open, setOpen] = useState(false)
   const next = nextOrderStatus(order.status)
 
@@ -59,7 +54,7 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
         <TableCell padding="checkbox">
           <IconButton
             size="small"
-            aria-label={`Sipariş #${order.id} ayrıntılarını ${open ? 'gizle' : 'göster'}`}
+            aria-label={t.adminOrders.toggleDetails(order.id, open)}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
@@ -84,7 +79,7 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
           <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
             {canAdminCancel(order.status) && (
               <Button size="small" color="error" disabled={updating} onClick={() => onCancel(order)} sx={{ whiteSpace: 'nowrap' }}>
-                İptal et
+                {t.adminOrders.cancel}
               </Button>
             )}
             {next && (
@@ -95,7 +90,7 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
                 onClick={() => onAdvance(order, next)}
                 sx={{ whiteSpace: 'nowrap' }}
               >
-                {NEXT_ACTION_LABELS[next]}
+                {t.adminOrders.nextAction[next]}
               </Button>
             )}
           </Stack>
@@ -107,12 +102,12 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
             <Stack spacing={2} sx={{ py: 2, maxWidth: 560 }}>
               <Box>
                 <Typography variant="subtitle2" component="h3" gutterBottom>
-                  Kalemler
+                  {t.adminOrders.items}
                 </Typography>
                 {order.items.map((item) => (
                   <Stack key={item.variantId} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
                     <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
-                      {item.title} — {variantLabel(item.variantType, item.widthCm, item.heightCm)} ({item.quantity} ×{' '}
+                      {item.title} — {variantLabel(t.variantTypes, item.variantType, item.widthCm, item.heightCm)} ({item.quantity} ×{' '}
                       {formatPrice(item.unitPrice)})
                     </Typography>
                     <Typography variant="body2" sx={{ flexShrink: 0 }}>
@@ -123,7 +118,7 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
               </Box>
               <Box>
                 <Typography variant="subtitle2" component="h3" gutterBottom>
-                  Teslimat adresi
+                  {t.common.shippingAddress}
                 </Typography>
                 <Typography variant="body2" sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
                   {order.shippingAddress}
@@ -139,6 +134,7 @@ function OrderRow({ order, updating, onAdvance, onCancel }: OrderRowProps) {
 }
 
 function AdminOrdersPage() {
+  const { t } = useI18n()
   const [status, setStatus] = useState<OrderStatus | ''>('')
   const [page, setPage] = useState(0) // TablePagination 0'dan, API 1'den sayar.
   const [pageSize, setPageSize] = useState(10)
@@ -184,10 +180,10 @@ function AdminOrdersPage() {
     } catch (err) {
       setActionError(
         err instanceof ApiError && err.status === 409
-          ? `Sipariş #${order.id} bu arada güncellenmiş. Liste yenilendi.`
+          ? t.adminOrders.conflict(order.id)
           : err instanceof ApiError && err.status === 502
             ? err.message
-            : `Sipariş #${order.id} güncellenemedi. Lütfen tekrar deneyin.`,
+            : t.adminOrders.updateFailed(order.id),
       )
     }
     setUpdatingId(null)
@@ -198,7 +194,7 @@ function AdminOrdersPage() {
     <Stack spacing={2}>
       <TextField
         select
-        label="Durum"
+        label={t.adminOrders.status}
         value={status}
         onChange={(event) => {
           setStatus(event.target.value as OrderStatus | '')
@@ -208,10 +204,10 @@ function AdminOrdersPage() {
         sx={{ width: 220 }}
         slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
       >
-        <MenuItem value="">Tümü</MenuItem>
+        <MenuItem value="">{t.common.all}</MenuItem>
         {ORDER_STATUSES.map((value) => (
           <MenuItem key={value} value={value}>
-            {ORDER_STATUS_LABELS[value]}
+            {t.orderStatus[value]}
           </MenuItem>
         ))}
       </TextField>
@@ -221,26 +217,26 @@ function AdminOrdersPage() {
         </Alert>
       )}
       {loadError ? (
-        <Alert severity="error">Siparişler yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+        <Alert severity="error">{t.adminOrders.loadError}</Alert>
       ) : !data ? (
         <Loading />
       ) : data.totalCount === 0 ? (
         <Typography color="text.secondary">
-          {status ? 'Bu durumda sipariş yok.' : 'Henüz sipariş yok.'}
+          {status ? t.adminOrders.emptyForStatus : t.adminOrders.empty}
         </Typography>
       ) : (
         <Paper variant="outlined">
           <TableContainer>
-            <Table size="small" aria-label="Siparişler">
+            <Table size="small" aria-label={t.admin.orders}>
               <TableHead>
                 <TableRow>
                   <TableCell padding="checkbox" />
-                  <TableCell>No</TableCell>
-                  <TableCell>Tarih</TableCell>
-                  <TableCell>Müşteri</TableCell>
-                  <TableCell align="right">Toplam</TableCell>
-                  <TableCell>Durum</TableCell>
-                  <TableCell align="right">İşlem</TableCell>
+                  <TableCell>{t.adminOrders.number}</TableCell>
+                  <TableCell>{t.adminOrders.date}</TableCell>
+                  <TableCell>{t.adminOrders.customer}</TableCell>
+                  <TableCell align="right">{t.common.total}</TableCell>
+                  <TableCell>{t.adminOrders.status}</TableCell>
+                  <TableCell align="right">{t.common.actions}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -267,22 +263,20 @@ function AdminOrdersPage() {
               setPage(0)
             }}
             rowsPerPageOptions={[10, 25, 50]}
-            labelRowsPerPage="Sayfa başına:"
-            labelDisplayedRows={({ from, to, count }) => `${from}–${to} / ${count}`}
+            labelRowsPerPage={t.common.rowsPerPage}
+            labelDisplayedRows={t.common.displayedRows}
           />
         </Paper>
       )}
       <Dialog open={toCancel !== null} onClose={() => setToCancel(null)}>
-        <DialogTitle>Sipariş iptal edilsin mi?</DialogTitle>
+        <DialogTitle>{t.adminOrders.confirmTitle}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Sipariş #{toCancel?.id} iptal edilecek ve stok geri eklenecek.
-            {toCancel && toCancel.status !== 'AwaitingPayment' && ' Alınan ödeme müşteriye iade edilecek.'} Bu işlem geri
-            alınamaz.
+            {toCancel && t.adminOrders.confirmText(toCancel.id, toCancel.status !== 'AwaitingPayment')}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setToCancel(null)}>Vazgeç</Button>
+          <Button onClick={() => setToCancel(null)}>{t.common.cancel}</Button>
           <Button
             color="error"
             variant="contained"
@@ -291,7 +285,7 @@ function AdminOrdersPage() {
               setToCancel(null)
             }}
           >
-            Siparişi iptal et
+            {t.adminOrders.confirm}
           </Button>
         </DialogActions>
       </Dialog>

@@ -39,23 +39,14 @@ export function normalizePigmentCode(input: string): string | null {
   return `${prefix.toUpperCase()}${normalizedGroup}${Number(number)}${suffix ? `:${suffix}` : ''}`
 }
 
-const FAMILIES: [prefix: string, label: string][] = [
-  ['PY', 'Sarılar'],
-  ['PO', 'Turuncular'],
-  ['PR', 'Kırmızılar'],
-  ['PV', 'Morlar'],
-  ['PB', 'Maviler'],
-  ['PG', 'Yeşiller'],
-  ['PBr', 'Kahverengiler'],
-  ['PBk', 'Siyahlar'],
-]
+export const FAMILY_ORDER = ['PY', 'PO', 'PR', 'PV', 'PB', 'PG', 'PBr', 'PBk', 'other'] as const
 
-export function pigmentFamily(code: string): string {
+export type PigmentFamily = (typeof FAMILY_ORDER)[number]
+
+export function pigmentFamily(code: string): PigmentFamily {
   const prefix = /^[A-Z][A-Za-z]*?(?=\d)/.exec(code)?.[0] ?? ''
-  return FAMILIES.find(([p]) => p === prefix)?.[1] ?? 'Diğer boyar maddeler'
+  return FAMILY_ORDER.find((family) => family === prefix) ?? 'other'
 }
-
-export const FAMILY_ORDER = [...FAMILIES.map(([, label]) => label), 'Diğer boyar maddeler']
 
 // Winsor & Newton ve QoR'da kod, renk adından üretildi (kaynakta numara yok); ekranda yalnızca gerçek numaralar gösterilir.
 export function displayCode(name: string, code: string): string | null {

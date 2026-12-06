@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Data;
 using Watercolor.Api.Dtos;
@@ -13,7 +14,7 @@ namespace Watercolor.Api.Controllers;
 [ApiController]
 [Authorize(Roles = Roles.Admin)]
 [Route("api/admin/orders")]
-public class AdminOrdersController(AppDbContext db, PaymentService payments) : ControllerBase
+public class AdminOrdersController(AppDbContext db, PaymentService payments, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
     private const int MaxPageSize = 100;
 
@@ -50,7 +51,7 @@ public class AdminOrdersController(AppDbContext db, PaymentService payments) : C
         if (!order.Status.CanTransitionTo(next))
             return Problem(
                 statusCode: StatusCodes.Status409Conflict,
-                title: $"Sipariş '{order.Status}' durumundan '{next}' durumuna geçirilemez.");
+                title: localizer["InvalidStatusChange", order.Status, next]);
 
         if (next == OrderStatus.Cancelled)
         {
@@ -58,9 +59,9 @@ public class AdminOrdersController(AppDbContext db, PaymentService payments) : C
             var result = await payments.CancelAsync(
                 id, null, ip, [OrderStatus.AwaitingPayment, OrderStatus.Pending, OrderStatus.Confirmed], HttpContext.RequestAborted);
             if (result == CancelStatus.RefundFailed)
-                return Problem(statusCode: StatusCodes.Status502BadGateway, title: "Ödeme iade edilemediği için sipariş iptal edilmedi.");
+                return Problem(statusCode: StatusCodes.Status502BadGateway, title: localizer["AdminRefundFailed"]);
             if (result != CancelStatus.Cancelled)
-                return Problem(statusCode: StatusCodes.Status409Conflict, title: "Sipariş bu arada güncellenmiş.");
+                return Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["OrderChanged"]);
         }
         else
         {
@@ -86,6 +87,7 @@ public class AdminOrdersController(AppDbContext db, PaymentService payments) : C
                 i.VariantId,
                 i.Variant.ArtworkId,
                 i.ArtworkTitle,
+                i.ArtworkTitleEn,
                 i.Variant.Artwork.ThumbnailUrl ?? i.Variant.Artwork.ImageUrl,
                 i.VariantType,
                 i.WidthCm,

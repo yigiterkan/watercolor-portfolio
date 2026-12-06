@@ -11,12 +11,13 @@ import Radio from '@mui/material/Radio'
 import RadioGroup from '@mui/material/RadioGroup'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { getArtwork, type Artwork } from '../api/artworks.ts'
 import AddToCartButton from '../components/AddToCartButton.tsx'
 import ArtworkImage from '../components/ArtworkImage.tsx'
 import Loading from '../components/Loading.tsx'
-import { formatPrice } from '../utils/format.ts'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 import { variantLabel } from '../utils/variant.ts'
 
 type State =
@@ -26,6 +27,7 @@ type State =
   | { status: 'loaded'; artwork: Artwork }
 
 function ArtworkDetail({ id }: { id: number }) {
+  const { t } = useI18n()
   const [state, setState] = useState<State>(
     Number.isInteger(id) ? { status: 'loading' } : { status: 'notFound' },
   )
@@ -41,17 +43,19 @@ function ArtworkDetail({ id }: { id: number }) {
   if (state.status === 'loading') return <Loading />
 
   if (state.status === 'error') {
-    return <Alert severity="error">Eser yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+    return <Alert severity="error">{t.artwork.loadError}</Alert>
   }
 
   if (state.status === 'notFound') {
-    return <Alert severity="warning">Bu eser bulunamadı.</Alert>
+    return <Alert severity="warning">{t.artwork.notFound}</Alert>
   }
 
   return <ArtworkInfo artwork={state.artwork} />
 }
 
 function ArtworkInfo({ artwork }: { artwork: Artwork }) {
+  const { t, formatPrice, localized } = useI18n()
+  const description = localized(artwork.description, artwork.descriptionEn)
   const [selectedId, setSelectedId] = useState<number | null>(
     () => (artwork.variants.find((variant) => variant.stock > 0) ?? artwork.variants[0])?.id ?? null,
   )
@@ -67,19 +71,19 @@ function ArtworkInfo({ artwork }: { artwork: Artwork }) {
       <Grid size={{ xs: 12, md: 5 }}>
         <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
           <Typography variant="h4" component="h1" sx={{ overflowWrap: 'anywhere' }}>
-            {artwork.title}
+            {localized(artwork.title, artwork.titleEn)}
           </Typography>
-          {artwork.description && (
+          {description && (
             <Typography sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
-              {artwork.description}
+              {description}
             </Typography>
           )}
           {artwork.variants.length === 0 ? (
-            <Alert severity="info">Bu eser şu an satışta değil.</Alert>
+            <Alert severity="info">{t.artwork.notForSale}</Alert>
           ) : (
             <>
               <FormControl>
-                <FormLabel id="variant-label">Seçenek</FormLabel>
+                <FormLabel id="variant-label">{t.artwork.option}</FormLabel>
                 <RadioGroup
                   aria-labelledby="variant-label"
                   value={selectedId ?? ''}
@@ -93,8 +97,8 @@ function ArtworkInfo({ artwork }: { artwork: Artwork }) {
                       disabled={variant.stock === 0}
                       label={
                         <Typography component="span">
-                          {variantLabel(variant.type, variant.widthCm, variant.heightCm)} —{' '}
-                          {variant.stock === 0 ? 'Tükendi' : formatPrice(variant.price)}
+                          {variantLabel(t.variantTypes, variant.type, variant.widthCm, variant.heightCm)} —{' '}
+                          {variant.stock === 0 ? t.common.soldOut : formatPrice(variant.price)}
                         </Typography>
                       }
                     />
@@ -118,12 +122,13 @@ function ArtworkInfo({ artwork }: { artwork: Artwork }) {
 }
 
 function ArtworkDetailPage() {
+  const { t } = useI18n()
   const { id } = useParams()
 
   return (
     <>
       <Button component={Link} to="/" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
-        Galeriye dön
+        {t.common.backToGallery}
       </Button>
       <ArtworkDetail key={id} id={Number(id)} />
     </>

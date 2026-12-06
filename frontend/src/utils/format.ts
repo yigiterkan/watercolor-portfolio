@@ -1,15 +1,22 @@
-const priceFormatter = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
-const timeFormatter = new Intl.DateTimeFormat('tr-TR', { timeStyle: 'short' })
-const dateFormatter = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short' })
+import type { Lang } from '../i18n/paths.ts'
 
-export function formatPrice(price: number) {
-  return priceFormatter.format(price)
+const LOCALES: Record<Lang, string> = { tr: 'tr-TR', en: 'en-US' }
+
+function createFormatters(lang: Lang) {
+  const price = new Intl.NumberFormat(LOCALES[lang], { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol' })
+  const time = new Intl.DateTimeFormat(LOCALES[lang], { timeStyle: 'short' })
+  const date = new Intl.DateTimeFormat(LOCALES[lang], { dateStyle: 'long', timeStyle: 'short' })
+  return {
+    formatPrice: (value: number) => price.format(value),
+    formatDate: (iso: string) => date.format(new Date(iso)),
+    formatTime: (iso: string) => time.format(new Date(iso)),
+  }
 }
 
-export function formatDate(iso: string) {
-  return dateFormatter.format(new Date(iso))
-}
+export type Formatters = ReturnType<typeof createFormatters>
 
-export function formatTime(iso: string) {
-  return timeFormatter.format(new Date(iso))
+const FORMATTERS: Record<Lang, Formatters> = { tr: createFormatters('tr'), en: createFormatters('en') }
+
+export function formatters(lang: Lang) {
+  return FORMATTERS[lang]
 }

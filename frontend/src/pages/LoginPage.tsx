@@ -6,11 +6,14 @@ import MuiLink from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { useLocation } from 'react-router'
 import { ApiError } from '../api/client.ts'
 import { useAuth } from '../auth/AuthContext.ts'
+import { useI18n, useNavigate } from '../i18n/index.ts'
+import { Link, Navigate } from '../i18n/navigation.tsx'
 
 function LoginPage() {
+  const { t } = useI18n()
   const { user, login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -33,10 +36,10 @@ function LoginPage() {
     } catch (err) {
       setError(
         err instanceof ApiError && (err.status === 401 || err.status === 400)
-          ? 'E-posta veya şifre hatalı.'
+          ? t.auth.invalidCredentials
           : err instanceof ApiError && err.status === 429
             ? err.message
-            : 'Giriş yapılamadı. Lütfen daha sonra tekrar deneyin.',
+            : t.auth.loginFailed,
       )
       setSubmitting(false)
     }
@@ -46,11 +49,11 @@ function LoginPage() {
     <Container maxWidth="xs" disableGutters>
       <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
         <Typography variant="h4" component="h1">
-          Giriş yap
+          {t.auth.loginTitle}
         </Typography>
         {error && <Alert severity="error">{error}</Alert>}
         <TextField
-          label="E-posta"
+          label={t.auth.email}
           type="email"
           autoComplete="email"
           required
@@ -59,7 +62,7 @@ function LoginPage() {
           onChange={(event) => setEmail(event.target.value)}
         />
         <TextField
-          label="Şifre"
+          label={t.auth.password}
           type="password"
           autoComplete="current-password"
           required
@@ -67,12 +70,12 @@ function LoginPage() {
           onChange={(event) => setPassword(event.target.value)}
         />
         <Button type="submit" variant="contained" size="large" disabled={submitting || !email || !password}>
-          {submitting ? 'Giriş yapılıyor…' : 'Giriş yap'}
+          {submitting ? t.auth.loggingIn : t.auth.loginTitle}
         </Button>
         <Typography variant="body2">
-          Hesabın yok mu?{' '}
+          {t.auth.noAccount}{' '}
           <MuiLink component={Link} to="/register" state={location.state}>
-            Kayıt ol
+            {t.auth.registerTitle}
           </MuiLink>
         </Typography>
       </Stack>

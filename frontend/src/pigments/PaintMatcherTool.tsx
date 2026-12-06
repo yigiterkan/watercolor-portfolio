@@ -20,15 +20,12 @@ import {
   type PaintMatch,
   type PaintMatches,
 } from '../api/pigments.ts'
+import { useI18n } from '../i18n/index.ts'
 import { useHydrated } from '../utils/useHydrated.ts'
 import { displayCode, type GuideBrand } from './guide.ts'
 import PigmentChips from './PigmentChips.tsx'
 
-const LEVELS: { level: MatchLevel; title: string; text: string }[] = [
-  { level: 'SamePigment', title: 'Aynı pigment', text: 'Aynı pigmentten yapılmış; ton farkı olabilir.' },
-  { level: 'SameComposition', title: 'Aynı bileşim', text: 'Aynı pigment karışımı; oranlar farklı olabilir.' },
-  { level: 'Partial', title: 'Benzer olabilir', text: 'En az bir ortak pigment var.' },
-]
+const LEVELS: MatchLevel[] = ['SamePigment', 'SameComposition', 'Partial']
 
 const PARTIAL_LIMIT = 8
 
@@ -38,6 +35,7 @@ const paintLabel = (p: GuideApiPaint) => {
 }
 
 function MatchRow({ match }: { match: PaintMatch }) {
+  const { t } = useI18n()
   const { paint } = match
   return (
     <Stack spacing={0.75} sx={{ py: 1.5 }}>
@@ -52,13 +50,13 @@ function MatchRow({ match }: { match: PaintMatch }) {
       </Stack>
       {match.level === 'Partial' && (match.extraPigments.length > 0 || match.missingPigments.length > 0) && (
         <Typography variant="body2" color="text.secondary">
-          {match.extraPigments.length > 0 && `Fazladan: ${match.extraPigments.join(', ')}. `}
-          {match.missingPigments.length > 0 && `Bu boyada olmayan: ${match.missingPigments.join(', ')}.`}
+          {match.extraPigments.length > 0 && t.matcher.extra(match.extraPigments.join(', '))}
+          {match.missingPigments.length > 0 && t.matcher.missing(match.missingPigments.join(', '))}
         </Typography>
       )}
       {paint.otherColorants && (
         <Typography variant="body2" color="text.secondary">
-          Kodu olmayan bileşen: {paint.otherColorants}
+          {t.matcher.otherColorants(paint.otherColorants)}
         </Typography>
       )}
     </Stack>
@@ -66,24 +64,24 @@ function MatchRow({ match }: { match: PaintMatch }) {
 }
 
 function Results({ data, targetBrandName }: { data: PaintMatches; targetBrandName: string | null }) {
+  const { t } = useI18n()
   const [showAllPartial, setShowAllPartial] = useState(false)
 
   if (!data.canMatch) {
-    return <Alert severity="info">Bu boyanın pigment kodu kaynakta verilmemiş; karşılığı aranamıyor.</Alert>
+    return <Alert severity="info">{t.matcher.cannotMatch}</Alert>
   }
   if (data.matches.length === 0) {
     return (
       <Alert severity="info">
-        {targetBrandName
-          ? `${targetBrandName} serisinde bu pigmentleri içeren bir boya bulunamadı. "Tüm markalar"ı seçerek diğer markalara bakabilirsiniz.`
-          : 'Bu pigmentleri içeren başka bir boya bulunamadı.'}
+        {targetBrandName ? t.matcher.noneInBrand(targetBrandName) : t.matcher.none}
       </Alert>
     )
   }
 
   return (
     <Stack spacing={3}>
-      {LEVELS.map(({ level, title, text }) => {
+      {LEVELS.map((level) => {
+        const { title, text } = t.matcher.levels[level]
         const all = data.matches.filter((m) => m.level === level)
         if (all.length === 0) return null
         const shown = level === 'Partial' && !showAllPartial ? all.slice(0, PARTIAL_LIMIT) : all
@@ -104,7 +102,7 @@ function Results({ data, targetBrandName }: { data: PaintMatches; targetBrandNam
             </Paper>
             {shown.length < all.length && (
               <Button onClick={() => setShowAllPartial(true)} sx={{ mt: 1 }}>
-                Tümünü göster ({all.length})
+                {t.matcher.showAll(all.length)}
               </Button>
             )}
           </Box>
@@ -117,6 +115,7 @@ function Results({ data, targetBrandName }: { data: PaintMatches; targetBrandNam
 // Eğitmenin söylediği boyayı (marka + ad) seçip kullanıcının markasındaki karşılığını gösterir.
 // Seçim adres çubuğunda tutulur (?paint=…&brand=…) ve paylaşılabilir.
 function PaintMatcherTool({ brands }: { brands: GuideBrand[] }) {
+  const { t } = useI18n()
   const hydrated = useHydrated()
   const [searchParams, setSearchParams] = useSearchParams()
   // Ön-render HTML'inde adres parametreleri yok; hydration uyuşsun diye parametreler ancak sonra okunur.
@@ -186,7 +185,7 @@ function PaintMatcherTool({ brands }: { brands: GuideBrand[] }) {
           <TextField
             select
             fullWidth
-            label="Eğitmenin markası"
+            label={t.matcher.sourceBrand}
             value={sourceBrand}
             onChange={(event) => {
               setPickedBrand(event.target.value)
@@ -218,13 +217,13 @@ function PaintMatcherTool({ brands }: { brands: GuideBrand[] }) {
               setPickedPaint(paint)
               setParams(paint?.id ?? null, targetBrand)
             }}
-            noOptionsText="Boya bulunamadı"
-            loadingText="Aranıyor…"
+            noOptionsText={t.matcher.noPaints}
+            loadingText={t.matcher.searching}
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Eğitmenin söylediği renk"
-                placeholder={sourceBrand ? 'Örn. Permanent Rose' : 'Önce markayı seçin'}
+                label={t.matcher.sourcePaint}
+                placeholder={sourceBrand ? t.matcher.paintPlaceholder : t.matcher.pickBrandFirst}
               />
             )}
           />
@@ -233,12 +232,12 @@ function PaintMatcherTool({ brands }: { brands: GuideBrand[] }) {
           <TextField
             select
             fullWidth
-            label="Sizin markanız"
+            label={t.matcher.targetBrand}
             value={targetBrand}
             onChange={(event) => setParams(paintId, event.target.value)}
             slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
           >
-            <MenuItem value="">Tüm markalar</MenuItem>
+            <MenuItem value="">{t.matcher.allBrands}</MenuItem>
             {brands.map((b) => (
               <MenuItem key={b.slug} value={b.slug}>
                 {b.name} — {b.line}
@@ -251,10 +250,10 @@ function PaintMatcherTool({ brands }: { brands: GuideBrand[] }) {
       {paintId && (
         <Box sx={{ mt: 3 }}>
           {error ? (
-            <Alert severity="error">Karşılıklar yüklenemedi. Lütfen tekrar deneyin.</Alert>
+            <Alert severity="error">{t.matcher.loadError}</Alert>
           ) : !current ? (
             <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-              <CircularProgress aria-label="Yükleniyor" />
+              <CircularProgress aria-label={t.common.loading} />
             </Box>
           ) : (
             <Stack spacing={3}>

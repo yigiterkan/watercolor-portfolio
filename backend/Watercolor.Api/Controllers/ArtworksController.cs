@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Watercolor.Api.Auth;
 using Watercolor.Api.Data;
 using Watercolor.Api.Dtos;
@@ -12,7 +13,7 @@ namespace Watercolor.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ArtworksController(AppDbContext db, IImageStorage images) : ControllerBase
+public class ArtworksController(AppDbContext db, IImageStorage images, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
     private const long MaxImageBytes = 5 * 1024 * 1024;
 
@@ -27,7 +28,9 @@ public class ArtworksController(AppDbContext db, IImageStorage images) : Control
             var pattern = $"%{EscapeLike(query.Search.Trim())}%";
             artworks = artworks.Where(a =>
                 EF.Functions.ILike(a.Title, pattern, "\\") ||
-                (a.Description != null && EF.Functions.ILike(a.Description, pattern, "\\")));
+                (a.Description != null && EF.Functions.ILike(a.Description, pattern, "\\")) ||
+                (a.TitleEn != null && EF.Functions.ILike(a.TitleEn, pattern, "\\")) ||
+                (a.DescriptionEn != null && EF.Functions.ILike(a.DescriptionEn, pattern, "\\")));
         }
 
         if (query.VariantIds is { Count: > 0 })
@@ -105,7 +108,7 @@ public class ArtworksController(AppDbContext db, IImageStorage images) : Control
         if (artwork is null) return NotFound();
 
         if (await db.OrderItems.AnyAsync(i => i.Variant.ArtworkId == id))
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Siparişi olan eser silinemez.");
+            return Problem(statusCode: StatusCodes.Status409Conflict, title: localizer["ArtworkHasOrders"]);
 
         db.Artworks.Remove(artwork);
         await db.SaveChangesAsync();
@@ -121,14 +124,14 @@ public class ArtworksController(AppDbContext db, IImageStorage images) : Control
     {
         if (file.Length == 0 || file.Length > MaxImageBytes)
         {
-            ModelState.AddModelError(nameof(file), "Görsel boş olamaz ve en fazla 5 MB olabilir.");
+            ModelState.AddModelError(nameof(file), localizer["ImageEmptyOrTooLarge"]);
             return ValidationProblem(ModelState);
         }
 
         await using var stream = file.OpenReadStream();
         if (await ImageFormat.DetectExtensionAsync(stream, cancellationToken) is null)
         {
-            ModelState.AddModelError(nameof(file), "Yalnızca JPEG, PNG veya WebP görseller yüklenebilir.");
+            ModelState.AddModelError(nameof(file), localizer["ImageTypeNotAllowed"]);
             return ValidationProblem(ModelState);
         }
 
@@ -138,7 +141,7 @@ public class ArtworksController(AppDbContext db, IImageStorage images) : Control
         var processed = ImageProcessor.Process(stream);
         if (processed is null)
         {
-            ModelState.AddModelError(nameof(file), "Görsel okunamadı ya da çözünürlüğü çok yüksek.");
+            ModelState.AddModelError(nameof(file), localizer["ImageUnreadable"]);
             return ValidationProblem(ModelState);
         }
 
@@ -188,13 +191,19 @@ public class ArtworksController(AppDbContext db, IImageStorage images) : Control
     private static void Apply(ArtworkRequest request, Artwork artwork)
     {
         artwork.Title = request.Title.Trim();
-        artwork.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
+        artwork.Description = OrNull(request.Description);
+        artwork.TitleEn = OrNull(request.TitleEn);
+        artwork.DescriptionEn = OrNull(request.DescriptionEn);
     }
+
+    private static string? OrNull(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
     private static readonly Expression<Func<Artwork, ArtworkDto>> ToDto = a => new ArtworkDto(
         a.Id,
         a.Title,
         a.Description,
+        a.TitleEn,
+        a.DescriptionEn,
         a.ImageUrl,
         a.ThumbnailUrl,
         a.CreatedAt,

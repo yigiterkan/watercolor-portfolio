@@ -13,12 +13,13 @@ import MuiLink from '@mui/material/Link'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { useLocation, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../api/client.ts'
 import { cancelOrder, getOrder, startPayment, type Order } from '../api/orders.ts'
 import Loading from '../components/Loading.tsx'
 import OrderStatusChip from '../components/OrderStatusChip.tsx'
-import { formatDate, formatPrice, formatTime } from '../utils/format.ts'
+import { useI18n, useNavigate } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 import { canCustomerCancel } from '../utils/orderStatus.ts'
 import { variantLabel } from '../utils/variant.ts'
 
@@ -29,6 +30,7 @@ type State =
   | { status: 'loaded'; order: Order }
 
 function OrderDetail({ id }: { id: number }) {
+  const { t, formatDate, formatPrice, formatTime, localized } = useI18n()
   const location = useLocation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -39,7 +41,7 @@ function OrderDetail({ id }: { id: number }) {
   }))
   const paymentStarted = useRef(false)
   const [paying, setPaying] = useState(arrival.startPayment)
-  const [payError, setPayError] = useState<string | null>(null)
+  const [payError, setPayError] = useState<{ message: string | null } | null>(null)
   const [state, setState] = useState<State>(
     Number.isInteger(id) ? { status: 'loading' } : { status: 'notFound' },
   )
@@ -56,9 +58,7 @@ function OrderDetail({ id }: { id: number }) {
     startPayment(orderId)
       .then(({ paymentPageUrl }) => window.location.assign(paymentPageUrl))
       .catch((err) => {
-        setPayError(
-          err instanceof ApiError && err.status === 409 ? err.message : 'Ödeme sayfası açılamadı. Lütfen tekrar deneyin.',
-        )
+        setPayError({ message: err instanceof ApiError && err.status === 409 ? err.message : null })
         setPaying(false)
       })
 
@@ -78,9 +78,9 @@ function OrderDetail({ id }: { id: number }) {
 
   if (state.status === 'loading') return <Loading />
   if (state.status === 'error') {
-    return <Alert severity="error">Sipariş yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+    return <Alert severity="error">{t.orderDetail.loadError}</Alert>
   }
-  if (state.status === 'notFound') return <Alert severity="warning">Bu sipariş bulunamadı.</Alert>
+  if (state.status === 'notFound') return <Alert severity="warning">{t.orderDetail.notFound}</Alert>
 
   const { order } = state
 
@@ -88,11 +88,11 @@ function OrderDetail({ id }: { id: number }) {
     setCancelling(true)
     try {
       setState({ status: 'loaded', order: await cancelOrder(order.id) })
-      setCancelResult({ ok: true, message: 'Siparişiniz iptal edildi.' })
+      setCancelResult({ ok: true, message: t.orderDetail.cancelled })
     } catch (err) {
       setCancelResult({
         ok: false,
-        message: err instanceof ApiError && err.status === 409 ? err.message : 'Sipariş iptal edilemedi. Lütfen tekrar deneyin.',
+        message: err instanceof ApiError && err.status === 409 ? err.message : t.orderDetail.cancelFailed,
       })
     }
     setCancelling(false)
@@ -102,15 +102,15 @@ function OrderDetail({ id }: { id: number }) {
   return (
     <Stack spacing={3} sx={{ maxWidth: 720 }}>
       {arrival.payment === 'success' && order.status !== 'AwaitingPayment' && order.status !== 'Cancelled' && !cancelResult && (
-        <Alert severity="success">Ödemeniz alındı, siparişiniz hazırlanacak. Teşekkür ederiz!</Alert>
+        <Alert severity="success">{t.orderDetail.paid}</Alert>
       )}
       {arrival.payment === 'failed' && order.status === 'AwaitingPayment' && !payError && (
-        <Alert severity="error">Ödeme tamamlanamadı. Aşağıdan tekrar deneyebilirsiniz.</Alert>
+        <Alert severity="error">{t.orderDetail.paymentFailed}</Alert>
       )}
       {order.status === 'AwaitingPayment' &&
         (paying ? (
           <Alert severity="info" icon={<CircularProgress size={20} />}>
-            Güvenli ödeme sayfasına yönlendiriliyorsunuz…
+            {t.orderDetail.redirecting}
           </Alert>
         ) : (
           <Alert
@@ -125,20 +125,19 @@ function OrderDetail({ id }: { id: number }) {
                   redirectToPayment(order.id)
                 }}
               >
-                Ödemeyi tamamla
+                {t.orderDetail.completePayment}
               </Button>
             }
           >
-            {payError ??
-              `Ödemeniz henüz alınmadı.${
-                order.paymentExpiresAt ? ` Saat ${formatTime(order.paymentExpiresAt)}'e kadar` : ''
-              } tamamlanmazsa sipariş iptal edilir ve eser yeniden satışa çıkar.`}
+            {payError
+              ? (payError.message ?? t.orderDetail.paymentPageFailed)
+              : t.orderDetail.awaitingPayment(order.paymentExpiresAt ? formatTime(order.paymentExpiresAt) : null)}
           </Alert>
         ))}
       {cancelResult && <Alert severity={cancelResult.ok ? 'success' : 'error'}>{cancelResult.message}</Alert>}
       <Stack spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">
-          Sipariş #{order.id}
+          {t.common.order(order.id)}
         </Typography>
         <Typography color="text.secondary">{formatDate(order.createdAt)}</Typography>
         <OrderStatusChip status={order.status} />
@@ -160,10 +159,10 @@ function OrderDetail({ id }: { id: number }) {
                   color="inherit"
                   sx={{ overflowWrap: 'anywhere' }}
                 >
-                  {item.title}
+                  {localized(item.title, item.titleEn)}
                 </MuiLink>
                 <Typography variant="body2" color="text.secondary">
-                  {variantLabel(item.variantType, item.widthCm, item.heightCm)}
+                  {variantLabel(t.variantTypes, item.variantType, item.widthCm, item.heightCm)}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                   {item.quantity} × {formatPrice(item.unitPrice)}
@@ -173,14 +172,14 @@ function OrderDetail({ id }: { id: number }) {
             </Stack>
           ))}
           <Stack direction="row" sx={{ py: 1.5, justifyContent: 'space-between' }}>
-            <Typography sx={{ fontWeight: 500 }}>Toplam</Typography>
+            <Typography sx={{ fontWeight: 500 }}>{t.common.total}</Typography>
             <Typography sx={{ fontWeight: 500 }}>{formatPrice(order.totalPrice)}</Typography>
           </Stack>
         </Stack>
       </Paper>
       <Stack spacing={0.5}>
         <Typography variant="subtitle2" component="h2">
-          Teslimat adresi
+          {t.common.shippingAddress}
         </Typography>
         <Typography sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{order.shippingAddress}</Typography>
         <Typography>{order.shippingCity}</Typography>
@@ -188,24 +187,21 @@ function OrderDetail({ id }: { id: number }) {
       {canCustomerCancel(order.status) && !(paying && order.status === 'AwaitingPayment') && (
         <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
           <Button color="error" variant="outlined" onClick={() => setConfirmCancel(true)}>
-            Siparişi iptal et
+            {t.orderDetail.cancel}
           </Button>
         </Stack>
       )}
       <Dialog open={confirmCancel} onClose={() => !cancelling && setConfirmCancel(false)}>
-        <DialogTitle>Sipariş iptal edilsin mi?</DialogTitle>
+        <DialogTitle>{t.orderDetail.confirmTitle}</DialogTitle>
         <DialogContent>
-          <DialogContentText>
-            Sipariş #{order.id} iptal edilecek.{order.status === 'Pending' && ' Ödemeniz kartınıza iade edilecek.'} Bu
-            işlem geri alınamaz.
-          </DialogContentText>
+          <DialogContentText>{t.orderDetail.confirmText(order.id, order.status === 'Pending')}</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmCancel(false)} disabled={cancelling}>
-            Vazgeç
+            {t.common.cancel}
           </Button>
           <Button onClick={handleCancel} color="error" variant="contained" disabled={cancelling}>
-            {cancelling ? 'İptal ediliyor…' : 'Siparişi iptal et'}
+            {cancelling ? t.orderDetail.cancelling : t.orderDetail.cancel}
           </Button>
         </DialogActions>
       </Dialog>
@@ -214,12 +210,13 @@ function OrderDetail({ id }: { id: number }) {
 }
 
 function OrderDetailPage() {
+  const { t } = useI18n()
   const { id } = useParams()
 
   return (
     <>
       <Button component={Link} to="/orders" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
-        Siparişlerim
+        {t.orders.title}
       </Button>
       <OrderDetail key={id} id={Number(id)} />
     </>

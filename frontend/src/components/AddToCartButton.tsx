@@ -2,18 +2,20 @@ import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
 import type { Variant } from '../api/artworks.ts'
 import { useCart } from '../cart/CartContext.ts'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 
 function AddToCartButton({ variant }: { variant: Variant }) {
+  const { t } = useI18n()
   const { quantityOf, add } = useCart()
   const inCart = quantityOf(variant.id)
 
   if (variant.stock === 0) {
     return (
       <Button variant="contained" size="large" disabled>
-        Tükendi
+        {t.common.soldOut}
       </Button>
     )
   }
@@ -28,19 +30,17 @@ function AddToCartButton({ variant }: { variant: Variant }) {
           disabled={inCart >= variant.stock}
           onClick={() => add(variant.id)}
         >
-          Sepete ekle
+          {t.artwork.addToCart}
         </Button>
         {inCart > 0 && (
           <Button component={Link} to="/cart" variant="outlined" size="large">
-            Sepete git
+            {t.artwork.goToCart}
           </Button>
         )}
       </Stack>
       {inCart > 0 && (
         <Typography variant="body2" color="text.secondary" role="status">
-          {inCart >= variant.stock
-            ? `Sepetinizde bu seçenekten ${inCart} adet var; stoktaki tamamı bu kadar.`
-            : `Sepetinizde bu seçenekten ${inCart} adet var.`}
+          {inCart >= variant.stock ? t.artwork.inCartAll(inCart) : t.artwork.inCart(inCart)}
         </Typography>
       )}
     </Stack>

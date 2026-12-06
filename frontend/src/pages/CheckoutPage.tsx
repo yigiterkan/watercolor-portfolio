@@ -7,16 +7,17 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Link, Navigate, useNavigate } from 'react-router'
 import { ApiError } from '../api/client.ts'
 import { createOrder } from '../api/orders.ts'
 import { useCart } from '../cart/CartContext.ts'
 import { useCartLines } from '../cart/useCartLines.ts'
 import Loading from '../components/Loading.tsx'
-import { formatPrice } from '../utils/format.ts'
+import { useI18n, useNavigate } from '../i18n/index.ts'
+import { Link, Navigate } from '../i18n/navigation.tsx'
 import { variantLabel } from '../utils/variant.ts'
 
 function CheckoutPageContent() {
+  const { t, formatPrice, localized } = useI18n()
   const { items, clear } = useCart()
   const { lines, total, hasStockProblem, loading, error: loadError } = useCartLines()
   const navigate = useNavigate()
@@ -30,7 +31,7 @@ function CheckoutPageContent() {
 
   if (placedOrderId !== null) return <Loading />
   if (items.length === 0) return <Navigate to="/cart" replace />
-  if (loadError) return <Alert severity="error">Sepet yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+  if (loadError) return <Alert severity="error">{t.cart.loadError}</Alert>
   if (loading) return <Loading />
   if (hasStockProblem) return <Navigate to="/cart" replace />
 
@@ -59,8 +60,8 @@ function CheckoutPageContent() {
     } catch (err) {
       setError(
         err instanceof ApiError && err.status === 409
-          ? `${err.message} Lütfen sepetinizi güncelleyin.`
-          : 'Sipariş oluşturulamadı. Lütfen daha sonra tekrar deneyin.',
+          ? t.checkout.conflict(err.message)
+          : t.checkout.failed,
       )
       setSubmitting(false)
     }
@@ -69,14 +70,14 @@ function CheckoutPageContent() {
   return (
     <Stack component="form" spacing={3} onSubmit={handleSubmit} noValidate sx={{ maxWidth: 720 }}>
       <Typography variant="h4" component="h1">
-        Siparişi tamamla
+        {t.checkout.title}
       </Typography>
       {error && (
         <Alert
           severity="error"
           action={
             <Button component={Link} to="/cart" color="inherit" size="small">
-              Sepete dön
+              {t.checkout.backToCart}
             </Button>
           }
         >
@@ -94,24 +95,24 @@ function CheckoutPageContent() {
             >
               <Stack sx={{ minWidth: 0 }}>
                 <Typography sx={{ overflowWrap: 'anywhere' }}>
-                  {line.artwork.title}
+                  {localized(line.artwork.title, line.artwork.titleEn)}
                   {line.quantity > 1 && ` × ${line.quantity}`}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  {variantLabel(line.variant.type, line.variant.widthCm, line.variant.heightCm)}
+                  {variantLabel(t.variantTypes, line.variant.type, line.variant.widthCm, line.variant.heightCm)}
                 </Typography>
               </Stack>
               <Typography sx={{ flexShrink: 0 }}>{formatPrice(line.variant.price * line.quantity)}</Typography>
             </Stack>
           ))}
           <Stack direction="row" sx={{ py: 1.5, justifyContent: 'space-between' }}>
-            <Typography sx={{ fontWeight: 500 }}>Toplam</Typography>
+            <Typography sx={{ fontWeight: 500 }}>{t.common.total}</Typography>
             <Typography sx={{ fontWeight: 500 }}>{formatPrice(total)}</Typography>
           </Stack>
         </Stack>
       </Paper>
       <TextField
-        label="Teslimat adresi"
+        label={t.checkout.address}
         autoComplete="street-address"
         required
         multiline
@@ -119,28 +120,28 @@ function CheckoutPageContent() {
         value={address}
         onChange={(event) => setAddress(event.target.value)}
         error={addressError}
-        helperText={addressError ? 'Teslimat adresi gerekli.' : undefined}
+        helperText={addressError ? t.checkout.addressRequired : undefined}
         slotProps={{ htmlInput: { maxLength: 500 } }}
       />
       <TextField
-        label="Şehir"
+        label={t.checkout.city}
         autoComplete="address-level1"
         required
         value={city}
         onChange={(event) => setCity(event.target.value)}
         error={cityError}
-        helperText={cityError ? 'Şehir gerekli.' : undefined}
+        helperText={cityError ? t.checkout.cityRequired : undefined}
         slotProps={{ htmlInput: { maxLength: 100 } }}
       />
       <Typography variant="body2" color="text.secondary">
-        Kart bilgileriniz bu sitede değil, güvenli ödeme sağlayıcısının sayfasında alınır.
+        {t.checkout.cardNote}
       </Typography>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
         <Button component={Link} to="/cart" size="large">
-          Sepete dön
+          {t.checkout.backToCart}
         </Button>
         <Button type="submit" variant="contained" size="large" disabled={submitting}>
-          {submitting ? 'Sipariş oluşturuluyor…' : 'Ödemeye geç'}
+          {submitting ? t.checkout.submitting : t.checkout.submit}
         </Button>
       </Stack>
     </Stack>

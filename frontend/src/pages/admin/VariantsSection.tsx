@@ -30,15 +30,16 @@ import {
   type VariantType,
 } from '../../api/artworks.ts'
 import { ApiError } from '../../api/client.ts'
-import { formatPrice } from '../../utils/format.ts'
+import { useI18n } from '../../i18n/index.ts'
+import type { Messages } from '../../i18n/tr.ts'
 import { parseDecimal, parseInteger } from '../../utils/parse.ts'
-import { sortVariants, VARIANT_TYPE_LABELS } from '../../utils/variant.ts'
+import { sortVariants } from '../../utils/variant.ts'
 
 type FormValues = { type: VariantType; widthCm: string; heightCm: string; price: string; stock: string }
 type FormErrors = Partial<Record<keyof FormValues, string>>
 
 // Backend'deki VariantRequest ve iş kurallarının aynısı.
-function validate(values: FormValues): { errors: FormErrors; input: VariantInput } {
+function validate(values: FormValues, t: Messages): { errors: FormErrors; input: VariantInput } {
   const errors: FormErrors = {}
   const widthCm = parseInteger(values.widthCm)
   const heightCm = parseInteger(values.heightCm)
@@ -46,11 +47,11 @@ function validate(values: FormValues): { errors: FormErrors; input: VariantInput
   const stock = parseInteger(values.stock)
   const maxStock = values.type === 'Original' ? 1 : 10_000
 
-  if (!(widthCm >= 1 && widthCm <= 1000)) errors.widthCm = '1–1000 arasında tam sayı girin.'
-  if (!(heightCm >= 1 && heightCm <= 1000)) errors.heightCm = '1–1000 arasında tam sayı girin.'
-  if (!(price >= 0.01 && price <= 10_000_000)) errors.price = 'Geçerli bir fiyat girin (örn. 450 veya 450,50).'
+  if (!(widthCm >= 1 && widthCm <= 1000)) errors.widthCm = t.variants.sizeError
+  if (!(heightCm >= 1 && heightCm <= 1000)) errors.heightCm = t.variants.sizeError
+  if (!(price >= 0.01 && price <= 10_000_000)) errors.price = t.variants.priceError
   if (!(stock >= 0 && stock <= maxStock)) {
-    errors.stock = values.type === 'Original' ? 'Orijinalin stoğu 0 ya da 1 olabilir.' : '0–10.000 arasında tam sayı girin.'
+    errors.stock = values.type === 'Original' ? t.variants.originalStockError : t.variants.stockError
   }
 
   return { errors, input: { type: values.type, widthCm, heightCm, price, stock } }
@@ -65,6 +66,7 @@ type VariantDialogProps = {
 }
 
 function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: VariantDialogProps) {
+  const { t } = useI18n()
   const [values, setValues] = useState<FormValues>(
     variant
       ? {
@@ -80,7 +82,7 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  const { errors, input } = validate(values)
+  const { errors, input } = validate(values, t)
   const field = (name: Exclude<keyof FormValues, 'type'>) => ({
     value: values[name],
     onChange: (event: { target: { value: string } }) => setValues({ ...values, [name]: event.target.value }),
@@ -102,7 +104,7 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
       onSaved(saved)
     } catch (err) {
       setSubmitError(
-        err instanceof ApiError && err.status === 409 ? err.message : 'Seçenek kaydedilemedi. Lütfen tekrar deneyin.',
+        err instanceof ApiError && err.status === 409 ? err.message : t.variants.saveFailed,
       )
       setSubmitting(false)
     }
@@ -111,34 +113,34 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
   return (
     <Dialog open onClose={() => !submitting && onClose()} fullWidth maxWidth="xs">
       <form onSubmit={handleSubmit} noValidate>
-        <DialogTitle>{variant ? 'Seçeneği düzenle' : 'Yeni seçenek'}</DialogTitle>
+        <DialogTitle>{variant ? t.variants.editTitle : t.variants.newTitle}</DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ pt: 1 }}>
             {submitError && <Alert severity="error">{submitError}</Alert>}
             <TextField
               select
-              label="Tür"
+              label={t.variants.type}
               value={values.type}
               onChange={(event) => setValues({ ...values, type: event.target.value as VariantType })}
               helperText={
-                originalTaken && values.type !== 'Original' ? 'Bu eserin zaten bir orijinal seçeneği var.' : undefined
+                originalTaken && values.type !== 'Original' ? t.variants.originalTaken : undefined
               }
             >
               <MenuItem value="Original" disabled={originalTaken}>
-                {VARIANT_TYPE_LABELS.Original}
+                {t.variantTypes.Original}
               </MenuItem>
-              <MenuItem value="Print">{VARIANT_TYPE_LABELS.Print}</MenuItem>
+              <MenuItem value="Print">{t.variantTypes.Print}</MenuItem>
             </TextField>
             <Stack direction="row" spacing={2}>
               <TextField
-                label="Genişlik (cm)"
+                label={t.variants.width}
                 required
                 fullWidth
                 {...field('widthCm')}
                 slotProps={{ htmlInput: { inputMode: 'numeric' } }}
               />
               <TextField
-                label="Yükseklik (cm)"
+                label={t.variants.height}
                 required
                 fullWidth
                 {...field('heightCm')}
@@ -146,13 +148,13 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
               />
             </Stack>
             <TextField
-              label="Fiyat (TL)"
+              label={t.variants.priceTl}
               required
               {...field('price')}
               slotProps={{ htmlInput: { inputMode: 'decimal' } }}
             />
             <TextField
-              label="Stok"
+              label={t.common.stock}
               required
               {...field('stock')}
               slotProps={{ htmlInput: { inputMode: 'numeric' } }}
@@ -161,10 +163,10 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
         </DialogContent>
         <DialogActions>
           <Button onClick={onClose} disabled={submitting}>
-            Vazgeç
+            {t.common.cancel}
           </Button>
           <Button type="submit" variant="contained" disabled={submitting}>
-            {submitting ? 'Kaydediliyor…' : 'Kaydet'}
+            {submitting ? t.common.saving : t.common.save}
           </Button>
         </DialogActions>
       </form>
@@ -173,6 +175,7 @@ function VariantDialog({ artworkId, variant, originalTaken, onClose, onSaved }: 
 }
 
 function VariantsSection({ artworkId, initialVariants }: { artworkId: number; initialVariants: Variant[] }) {
+  const { t, formatPrice } = useI18n()
   const [variants, setVariants] = useState(() => sortVariants(initialVariants))
   // undefined: kapalı, null: yeni seçenek, Variant: düzenlenen seçenek
   const [editing, setEditing] = useState<Variant | null | undefined>(undefined)
@@ -196,7 +199,7 @@ function VariantsSection({ artworkId, initialVariants }: { artworkId: number; in
       await deleteVariant(artworkId, toDelete.id)
       setVariants((current) => current.filter((variant) => variant.id !== toDelete.id))
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 409 ? err.message : 'Seçenek silinemedi. Lütfen tekrar deneyin.')
+      setError(err instanceof ApiError && err.status === 409 ? err.message : t.variants.deleteFailed)
     }
     setDeleting(false)
     setToDelete(null)
@@ -206,10 +209,10 @@ function VariantsSection({ artworkId, initialVariants }: { artworkId: number; in
     <Stack spacing={2} sx={{ maxWidth: 720 }}>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography variant="h5" component="h2">
-          Satış seçenekleri
+          {t.variants.title}
         </Typography>
         <Button variant="outlined" startIcon={<AddIcon />} onClick={() => setEditing(null)}>
-          Seçenek ekle
+          {t.variants.add}
         </Button>
       </Stack>
       {error && (
@@ -219,27 +222,26 @@ function VariantsSection({ artworkId, initialVariants }: { artworkId: number; in
       )}
       {variants.length === 0 ? (
         <Alert severity="info">
-          Henüz satış seçeneği yok. Orijinali ve/veya baskı seçeneklerini ekleyin; seçenek eklenene kadar eser
-          galeride "Satışta değil" olarak görünür.
+          {t.variants.empty}
         </Alert>
       ) : (
         <TableContainer component={Paper} variant="outlined">
-          <Table size="small" aria-label="Satış seçenekleri">
+          <Table size="small" aria-label={t.variants.title}>
             <TableHead>
               <TableRow>
-                <TableCell>Tür</TableCell>
-                <TableCell>Ölçü</TableCell>
-                <TableCell align="right">Fiyat</TableCell>
-                <TableCell align="right">Stok</TableCell>
-                <TableCell align="right">İşlem</TableCell>
+                <TableCell>{t.variants.type}</TableCell>
+                <TableCell>{t.variants.size}</TableCell>
+                <TableCell align="right">{t.common.price}</TableCell>
+                <TableCell align="right">{t.common.stock}</TableCell>
+                <TableCell align="right">{t.common.actions}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {variants.map((variant) => {
-                const name = `${VARIANT_TYPE_LABELS[variant.type]} ${variant.widthCm} × ${variant.heightCm} cm`
+                const name = `${t.variantTypes[variant.type]} ${variant.widthCm} × ${variant.heightCm} cm`
                 return (
                   <TableRow key={variant.id}>
-                    <TableCell>{VARIANT_TYPE_LABELS[variant.type]}</TableCell>
+                    <TableCell>{t.variantTypes[variant.type]}</TableCell>
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       {variant.widthCm} × {variant.heightCm} cm
                     </TableCell>
@@ -248,10 +250,10 @@ function VariantsSection({ artworkId, initialVariants }: { artworkId: number; in
                     </TableCell>
                     <TableCell align="right">{variant.stock}</TableCell>
                     <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
-                      <IconButton aria-label={`${name} seçeneğini düzenle`} onClick={() => setEditing(variant)}>
+                      <IconButton aria-label={t.variants.edit(name)} onClick={() => setEditing(variant)}>
                         <EditOutlinedIcon />
                       </IconButton>
-                      <IconButton aria-label={`${name} seçeneğini sil`} onClick={() => setToDelete(variant)}>
+                      <IconButton aria-label={t.variants.remove(name)} onClick={() => setToDelete(variant)}>
                         <DeleteOutlineIcon />
                       </IconButton>
                     </TableCell>
@@ -272,19 +274,19 @@ function VariantsSection({ artworkId, initialVariants }: { artworkId: number; in
         />
       )}
       <Dialog open={toDelete !== null} onClose={() => !deleting && setToDelete(null)}>
-        <DialogTitle>Seçenek silinsin mi?</DialogTitle>
+        <DialogTitle>{t.variants.confirmTitle}</DialogTitle>
         <DialogContent>
           <DialogContentText>
             {toDelete &&
-              `${VARIANT_TYPE_LABELS[toDelete.type]} ${toDelete.widthCm} × ${toDelete.heightCm} cm seçeneği silinecek.`}
+              t.variants.confirmText(`${t.variantTypes[toDelete.type]} ${toDelete.widthCm} × ${toDelete.heightCm} cm`)}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setToDelete(null)} disabled={deleting}>
-            Vazgeç
+            {t.common.cancel}
           </Button>
           <Button onClick={handleDelete} color="error" variant="contained" disabled={deleting}>
-            {deleting ? 'Siliniyor…' : 'Sil'}
+            {deleting ? t.common.deleting : t.common.delete}
           </Button>
         </DialogActions>
       </Dialog>

@@ -6,11 +6,13 @@ import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Link, useNavigate } from 'react-router'
+import { MESSAGES, useI18n, useNavigate } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
+import { langFromPath } from '../i18n/paths.ts'
 import { FAMILY_ORDER, normalizePigmentCode, pigmentFamily, pigmentSlug } from '../pigments/guide.ts'
 import { loadGuide } from '../pigments/guideData.server.ts'
 import PaintMatcherTool from '../pigments/PaintMatcherTool.tsx'
-import { canonical } from '../pigments/seo.ts'
+import { seoLinks } from '../pigments/seo.ts'
 import type { Route } from './+types/pigments'
 
 // Build sırasında çalışır (ön-render); sayfa HTML'i API'ye gitmeden üretilir.
@@ -19,19 +21,17 @@ export function loader() {
   return { brands, pigments }
 }
 
-export function meta() {
+export function meta({ location }: Route.MetaArgs) {
+  const { pigments } = MESSAGES[langFromPath(location.pathname)]
   return [
-    { title: 'Pigment Rehberi: suluboya karşılıkları | Suluboya Galerisi' },
-    {
-      name: 'description',
-      content:
-        'Eğitmeninizin kullandığı suluboyanın kendi markanızdaki karşılığını pigment kodlarıyla bulun. Daniel Smith, Schmincke, Winsor & Newton, Mission Gold, White Nights ve QoR.',
-    },
-    ...canonical('/pigments'),
+    { title: pigments.metaTitle },
+    { name: 'description', content: pigments.metaDescription },
+    ...seoLinks(location.pathname),
   ]
 }
 
 function CodeSearch({ known }: { known: Set<string> }) {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const [value, setValue] = useState('')
   const [message, setMessage] = useState<string | null>(null)
@@ -39,8 +39,8 @@ function CodeSearch({ known }: { known: Set<string> }) {
   const submit = (event: FormEvent) => {
     event.preventDefault()
     const code = normalizePigmentCode(value)
-    if (!code) return setMessage('Geçerli bir pigment kodu yazın, örneğin PR254 ya da PB15:3.')
-    if (!known.has(code)) return setMessage(`${code} kodu rehberdeki boyalarda geçmiyor.`)
+    if (!code) return setMessage(t.pigments.codeInvalid)
+    if (!known.has(code)) return setMessage(t.pigments.codeUnknown(code))
     navigate(`/pigments/${pigmentSlug(code)}`)
   }
 
@@ -49,8 +49,8 @@ function CodeSearch({ known }: { known: Set<string> }) {
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
         <TextField
           size="small"
-          label="Pigment kodu"
-          placeholder="Örn. PV19"
+          label={t.pigments.codeLabel}
+          placeholder={t.pigments.codePlaceholder}
           value={value}
           onChange={(event) => {
             setValue(event.target.value)
@@ -59,7 +59,7 @@ function CodeSearch({ known }: { known: Set<string> }) {
           slotProps={{ htmlInput: { maxLength: 20, autoCapitalize: 'characters' } }}
         />
         <Button type="submit" variant="outlined">
-          Kodu ara
+          {t.pigments.codeSearch}
         </Button>
       </Stack>
       {message && <Alert severity="info">{message}</Alert>}
@@ -68,6 +68,7 @@ function CodeSearch({ known }: { known: Set<string> }) {
 }
 
 export default function PigmentGuidePage({ loaderData }: Route.ComponentProps) {
+  const { t } = useI18n()
   const { brands, pigments } = loaderData
   const families = FAMILY_ORDER.map((family) => ({
     family,
@@ -78,41 +79,39 @@ export default function PigmentGuidePage({ loaderData }: Route.ComponentProps) {
     <Stack spacing={5}>
       <Box sx={{ textAlign: 'center' }}>
         <Typography variant="h3" component="h1" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, mb: 1.5 }}>
-          Pigment Rehberi
+          {t.pigments.title}
         </Typography>
         <Typography color="text.secondary" sx={{ maxWidth: 720, mx: 'auto' }}>
-          Eğitmeniniz bir rengi markası ve adıyla söylediğinde, o boyanın pigment kodlarını bulup kendi
-          markanızdaki karşılığını gösterir. Aynı pigment kodu, farklı markalarda aynı boyar maddeyi ifade eder.
+          {t.pigments.intro}
         </Typography>
       </Box>
 
       <Box component="section">
         <Typography variant="h5" component="h2" gutterBottom>
-          Boya karşılığı bul
+          {t.pigments.findMatch}
         </Typography>
         <PaintMatcherTool brands={brands} />
       </Box>
 
       <Box component="section">
         <Typography variant="h5" component="h2" gutterBottom>
-          Markası listede yok mu?
+          {t.pigments.brandMissing}
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
-          Tüpün ya da tabletin üzerinde pigment kodu yazar (örneğin PR254, PB15:3). Kodu girerek o pigmenti
-          içeren boyaları görebilirsiniz.
+          {t.pigments.brandMissingText}
         </Typography>
         <CodeSearch known={new Set(pigments.map((p) => p.code))} />
       </Box>
 
       <Box component="section">
         <Typography variant="h5" component="h2" gutterBottom>
-          Tüm pigmentler
+          {t.pigments.allPigments}
         </Typography>
         <Stack spacing={2}>
           {families.map(({ family, items }) => (
             <Box key={family}>
               <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 500, mb: 1 }}>
-                {family}
+                {t.pigments.families[family]}
               </Typography>
               <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
                 {items.map((p) => (

@@ -25,6 +25,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
         {
             artwork.Property(a => a.Title).HasMaxLength(200);
             artwork.Property(a => a.Description).HasMaxLength(2000);
+            artwork.Property(a => a.TitleEn).HasMaxLength(200);
+            artwork.Property(a => a.DescriptionEn).HasMaxLength(2000);
             artwork.Property(a => a.ImageUrl).HasMaxLength(500);
             artwork.Property(a => a.ThumbnailUrl).HasMaxLength(500);
         });
@@ -54,6 +56,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 
         modelBuilder.Entity<Order>(order =>
         {
+            order.Property(o => o.Language).HasMaxLength(2).HasDefaultValue("tr");
             order.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
             order.Property(o => o.TotalPrice).HasPrecision(12, 2);
             order.Property(o => o.ShippingAddress).HasMaxLength(500);
@@ -72,6 +75,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
         {
             item.Property(i => i.UnitPrice).HasPrecision(10, 2);
             item.Property(i => i.ArtworkTitle).HasMaxLength(200);
+            item.Property(i => i.ArtworkTitleEn).HasMaxLength(200);
             item.Property(i => i.VariantType).HasConversion<string>().HasMaxLength(20);
             item.Property(i => i.PaymentTransactionId).HasMaxLength(100);
 

@@ -1,17 +1,19 @@
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 
 function NotFoundPage() {
+  const { t } = useI18n()
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
       <Typography variant="h4" component="h1">
-        Sayfa bulunamadı
+        {t.notFound.title}
       </Typography>
-      <Typography color="text.secondary">Aradığınız sayfa mevcut değil.</Typography>
+      <Typography color="text.secondary">{t.notFound.text}</Typography>
       <Button component={Link} to="/" variant="contained">
-        Galeriye dön
+        {t.common.backToGallery}
       </Button>
     </Stack>
   )

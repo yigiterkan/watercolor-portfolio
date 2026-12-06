@@ -3,15 +3,17 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 
 function ShowcaseHero() {
+  const { t } = useI18n()
   return (
-    <Box component="section" aria-label="Öne çıkan eser" sx={{ mb: 4 }}>
+    <Box component="section" aria-label={t.showcase.label} sx={{ mb: 4 }}>
       <Box
         component="img"
         src="/images/showcase/headdress-portrait.jpg"
-        alt="Kırmızı, sarı ve gri tüylerden başlık takmış bıyıklı bir adamın suluboya portresi"
+        alt={t.showcase.alt}
         fetchPriority="high"
         sx={{
           display: 'block',
@@ -35,10 +37,10 @@ function ShowcaseHero() {
         }}
       >
         <Typography sx={{ fontSize: { xs: '0.85rem', sm: '1rem' }, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-          Atölyeden
+          {t.showcase.fromStudio}
         </Typography>
         <Button component={Link} to="/?type=Print" color="inherit" endIcon={<ArrowForwardIcon />}>
-          Baskılara göz at
+          {t.showcase.browsePrints}
         </Button>
       </Stack>
     </Box>

@@ -7,6 +7,7 @@ export type OrderItem = {
   variantId: number
   artworkId: number
   title: string
+  titleEn: string | null
   imageUrl: string | null
   variantType: VariantType
   widthCm: number

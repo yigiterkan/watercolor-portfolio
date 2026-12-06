@@ -10,18 +10,20 @@ import MuiLink from '@mui/material/Link'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
 import { useCart } from '../cart/CartContext.ts'
 import { useCartLines, type CartLine } from '../cart/useCartLines.ts'
 import ArtworkImage from '../components/ArtworkImage.tsx'
 import Loading from '../components/Loading.tsx'
-import { formatPrice } from '../utils/format.ts'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 import { variantLabel } from '../utils/variant.ts'
 
 function CartRow({ line }: { line: CartLine }) {
+  const { t, formatPrice, localized } = useI18n()
   const { setQuantity, remove } = useCart()
   const { artwork, variant, quantity } = line
-  const label = variantLabel(variant.type, variant.widthCm, variant.heightCm)
+  const title = localized(artwork.title, artwork.titleEn)
+  const label = variantLabel(t.variantTypes, variant.type, variant.widthCm, variant.heightCm)
   const overStock = quantity > variant.stock
 
   return (
@@ -38,7 +40,7 @@ function CartRow({ line }: { line: CartLine }) {
             color="inherit"
             sx={{ fontWeight: 500, display: 'block', overflowWrap: 'anywhere' }}
           >
-            {artwork.title}
+            {title}
           </MuiLink>
           <Typography variant="body2" color="text.secondary">
             {label}
@@ -47,7 +49,7 @@ function CartRow({ line }: { line: CartLine }) {
             {formatPrice(variant.price)}
           </Typography>
         </Box>
-        <IconButton aria-label={`${artwork.title} (${label}) sepetten çıkar`} onClick={() => remove(variant.id)}>
+        <IconButton aria-label={t.cart.remove(`${title} (${label})`)} onClick={() => remove(variant.id)}>
           <DeleteOutlineIcon />
         </IconButton>
       </Stack>
@@ -55,18 +57,18 @@ function CartRow({ line }: { line: CartLine }) {
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <IconButton
             size="small"
-            aria-label="Adedi azalt"
+            aria-label={t.cart.decrease}
             disabled={quantity <= 1}
             onClick={() => setQuantity(variant.id, quantity - 1)}
           >
             <RemoveIcon fontSize="small" />
           </IconButton>
-          <Typography aria-label="Adet" sx={{ minWidth: 24, textAlign: 'center' }}>
+          <Typography aria-label={t.cart.quantity} sx={{ minWidth: 24, textAlign: 'center' }}>
             {quantity}
           </Typography>
           <IconButton
             size="small"
-            aria-label="Adedi artır"
+            aria-label={t.cart.increase}
             disabled={quantity >= variant.stock}
             onClick={() => setQuantity(variant.id, quantity + 1)}
           >
@@ -81,14 +83,12 @@ function CartRow({ line }: { line: CartLine }) {
           action={
             variant.stock > 0 && (
               <Button color="inherit" size="small" onClick={() => setQuantity(variant.id, variant.stock)}>
-                Adedi düzelt
+                {t.cart.fixQuantity}
               </Button>
             )
           }
         >
-          {variant.stock === 0
-            ? 'Bu seçenek tükendi. Devam etmek için sepetten çıkarın.'
-            : `Stokta yalnızca ${variant.stock} adet var.`}
+          {variant.stock === 0 ? t.cart.soldOut : t.cart.onlyInStock(variant.stock)}
         </Alert>
       )}
     </Stack>
@@ -96,21 +96,22 @@ function CartRow({ line }: { line: CartLine }) {
 }
 
 function CartPageContent() {
+  const { t, formatPrice } = useI18n()
   const { lines, total, hasStockProblem, loading, error } = useCartLines()
 
-  if (error) return <Alert severity="error">Sepet yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+  if (error) return <Alert severity="error">{t.cart.loadError}</Alert>
   if (loading) return <Loading />
 
   return (
     <>
       <Typography variant="h4" component="h1" gutterBottom>
-        Sepetim
+        {t.cart.title}
       </Typography>
       {lines.length === 0 ? (
         <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-          <Typography color="text.secondary">Sepetiniz boş.</Typography>
+          <Typography color="text.secondary">{t.cart.empty}</Typography>
           <Button component={Link} to="/" variant="contained">
-            Galeriye göz at
+            {t.common.browseGallery}
           </Button>
         </Stack>
       ) : (
@@ -121,7 +122,7 @@ function CartPageContent() {
             ))}
             <Stack direction="row" sx={{ py: 2, alignItems: 'center', justifyContent: 'space-between' }}>
               <Typography variant="h6" component="p">
-                Toplam
+                {t.common.total}
               </Typography>
               <Typography variant="h6" component="p">
                 {formatPrice(total)}
@@ -131,11 +132,11 @@ function CartPageContent() {
           <Box sx={{ pb: 2, display: 'flex', justifyContent: 'flex-end' }}>
             {hasStockProblem ? (
               <Button variant="contained" size="large" disabled>
-                Siparişi tamamla
+                {t.cart.checkout}
               </Button>
             ) : (
               <Button component={Link} to="/checkout" variant="contained" size="large">
-                Siparişi tamamla
+                {t.cart.checkout}
               </Button>
             )}
           </Box>

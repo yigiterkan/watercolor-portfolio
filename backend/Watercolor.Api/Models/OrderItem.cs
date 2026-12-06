@@ -15,6 +15,7 @@ public class OrderItem
     // Sipariş anındaki değerler; eser ya da seçenek sonradan değişse de sipariş değişmez.
     public decimal UnitPrice { get; set; }
     public string ArtworkTitle { get; set; } = string.Empty;
+    public string? ArtworkTitleEn { get; set; }
     public VariantType VariantType { get; set; }
     public int WidthCm { get; set; }
     public int HeightCm { get; set; }

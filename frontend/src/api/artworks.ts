@@ -15,6 +15,8 @@ export type Artwork = {
   id: number
   title: string
   description: string | null
+  titleEn: string | null
+  descriptionEn: string | null
   imageUrl: string | null
   thumbnailUrl: string | null
   createdAt: string
@@ -56,10 +58,7 @@ export async function getArtwork(id: number): Promise<Artwork | null> {
   }
 }
 
-export type ArtworkInput = {
-  title: string
-  description: string | null
-}
+export type ArtworkInput = Pick<Artwork, 'title' | 'description' | 'titleEn' | 'descriptionEn'>
 
 export type VariantInput = Omit<Variant, 'id'>
 

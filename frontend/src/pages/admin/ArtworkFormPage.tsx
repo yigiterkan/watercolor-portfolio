@@ -6,7 +6,7 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 import {
   createArtwork,
   deleteArtworkImage,
@@ -19,39 +19,49 @@ import {
   type ArtworkInput,
 } from '../../api/artworks.ts'
 import Loading from '../../components/Loading.tsx'
+import { useI18n, useNavigate } from '../../i18n/index.ts'
+import { Link } from '../../i18n/navigation.tsx'
+import type { Messages } from '../../i18n/tr.ts'
 import VariantsSection from './VariantsSection.tsx'
 
 type FormValues = {
   title: string
   description: string
+  titleEn: string
+  descriptionEn: string
 }
 
 type FormErrors = Partial<Record<keyof FormValues, string>>
 
 // Backend'deki ArtworkRequest kurallarının aynısı.
-function validate(values: FormValues): { errors: FormErrors; input: ArtworkInput } {
+function validate(values: FormValues, t: Messages): { errors: FormErrors; input: ArtworkInput } {
   const errors: FormErrors = {}
-  if (!values.title.trim()) errors.title = 'Başlık gerekli.'
+  if (!values.title.trim()) errors.title = t.artworkForm.titleRequired
 
   return {
     errors,
-    input: { title: values.title.trim(), description: values.description.trim() || null },
+    input: {
+      title: values.title.trim(),
+      description: values.description.trim() || null,
+      titleEn: values.titleEn.trim() || null,
+      descriptionEn: values.descriptionEn.trim() || null,
+    },
   }
 }
 
-const IMAGE_FAILED_MESSAGE =
-  'Eser kaydedildi ancak görsel güncellenemedi. Görseli tekrar seçip kaydetmeyi deneyin.'
-
 function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const [values, setValues] = useState<FormValues>({
     title: artwork?.title ?? '',
     description: artwork?.description ?? '',
+    titleEn: artwork?.titleEn ?? '',
+    descriptionEn: artwork?.descriptionEn ?? '',
   })
   const [showErrors, setShowErrors] = useState(false)
   const location = useLocation()
   const [arrival] = useState(() => (location.state as { created?: boolean; imageFailed?: boolean } | null) ?? {})
-  const [submitError, setSubmitError] = useState<string | null>(arrival.imageFailed ? IMAGE_FAILED_MESSAGE : null)
+  const [submitError, setSubmitError] = useState<string | null>(arrival.imageFailed ? t.artworkForm.imageFailed : null)
   const [submitting, setSubmitting] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -74,9 +84,9 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
     if (!file) return
 
     if (!IMAGE_TYPES.includes(file.type)) {
-      setImageError('Yalnızca JPEG, PNG veya WebP görseller yüklenebilir.')
+      setImageError(t.artworkForm.invalidImageType)
     } else if (file.size > MAX_IMAGE_BYTES) {
-      setImageError('Görsel en fazla 5 MB olabilir.')
+      setImageError(t.artworkForm.imageTooLarge)
     } else {
       setImageError(null)
       setRemoveImage(false)
@@ -90,7 +100,7 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
     setRemoveImage(true)
   }
 
-  const { errors, input } = validate(values)
+  const { errors, input } = validate(values, t)
   const field = (name: keyof FormValues) => ({
     value: values[name],
     onChange: (event: { target: { value: string } }) => setValues({ ...values, [name]: event.target.value }),
@@ -114,7 +124,7 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
         id = (await createArtwork(input)).id
       }
     } catch {
-      setSubmitError('Eser kaydedilemedi. Lütfen alanları kontrol edip tekrar deneyin.')
+      setSubmitError(t.artworkForm.saveFailed)
       setSubmitting(false)
       return
     }
@@ -124,7 +134,7 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
       else if (removeImage && artwork?.imageUrl) await deleteArtworkImage(id)
     } catch {
       if (artwork) {
-        setSubmitError(IMAGE_FAILED_MESSAGE)
+        setSubmitError(t.artworkForm.imageFailed)
         setSubmitting(false)
       } else {
         navigate(`/admin/artworks/${id}/edit`, { replace: true, state: { created: true, imageFailed: true } })
@@ -140,35 +150,52 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
   return (
     <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate sx={{ maxWidth: 560 }}>
       <Typography variant="h5" component="h2">
-        {artwork ? 'Eseri düzenle' : 'Yeni eser'}
+        {artwork ? t.artworkForm.editTitle : t.artworkForm.newTitle}
       </Typography>
       {arrival.created && !submitError && (
-        <Alert severity="success">Eser oluşturuldu. Şimdi aşağıdan satış seçeneklerini ekleyin.</Alert>
+        <Alert severity="success">{t.artworkForm.created}</Alert>
       )}
       {submitError && <Alert severity="error">{submitError}</Alert>}
-      <TextField label="Başlık" required {...field('title')} slotProps={{ htmlInput: { maxLength: 200 } }} />
+      <TextField label={t.artworkForm.title} required {...field('title')} slotProps={{ htmlInput: { maxLength: 200 } }} />
       <TextField
-        label="Açıklama"
+        label={t.artworkForm.description}
         multiline
         minRows={3}
         {...field('description')}
         slotProps={{ htmlInput: { maxLength: 2000 } }}
       />
+      <Typography variant="subtitle2" component="h3">
+        {t.artworkForm.english}
+      </Typography>
+      <TextField
+        label={t.artworkForm.titleEn}
+        lang="en"
+        {...field('titleEn')}
+        helperText={t.artworkForm.englishHint}
+        slotProps={{ htmlInput: { maxLength: 200 } }}
+      />
+      <TextField
+        label={t.artworkForm.descriptionEn}
+        lang="en"
+        multiline
+        minRows={3}
+        {...field('descriptionEn')}
+        slotProps={{ htmlInput: { maxLength: 2000 } }}
+      />
       {!artwork && (
         <Typography variant="body2" color="text.secondary">
-          Fiyat, ölçü ve stok; eser kaydedildikten sonra "Satış seçenekleri" bölümünden (orijinal ve/veya baskı
-          olarak) eklenir.
+          {t.artworkForm.pricingNote}
         </Typography>
       )}
       <Stack spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="subtitle2" component="h3">
-          Görsel
+          {t.artworkForm.image}
         </Typography>
         {shownImage && (
           <Box
             component="img"
             src={shownImage}
-            alt="Eser görseli önizlemesi"
+            alt={t.artworkForm.imagePreview}
             sx={{
               maxWidth: '100%',
               maxHeight: 280,
@@ -184,29 +211,29 @@ function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
           type="file"
           accept={IMAGE_TYPES.join(',')}
           onChange={handleImageChange}
-          aria-label="Görsel dosyası"
+          aria-label={t.artworkForm.imageFile}
           hidden
         />
         <Stack direction="row" spacing={1}>
           <Button variant="outlined" startIcon={<UploadIcon />} onClick={() => fileInputRef.current?.click()}>
-            {shownImage ? 'Görseli değiştir' : 'Görsel seç'}
+            {shownImage ? t.artworkForm.changeImage : t.artworkForm.chooseImage}
           </Button>
           {shownImage && (
             <Button color="error" onClick={handleImageRemove}>
-              Görseli kaldır
+              {t.artworkForm.removeImage}
             </Button>
           )}
         </Stack>
         <Typography variant="caption" color={imageError ? 'error' : 'text.secondary'} role={imageError ? 'alert' : undefined}>
-          {imageError ?? 'JPEG, PNG veya WebP; en fazla 5 MB.'}
+          {imageError ?? t.artworkForm.imageHint}
         </Typography>
       </Stack>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
         <Button component={Link} to="/admin/artworks" disabled={submitting}>
-          Vazgeç
+          {t.common.cancel}
         </Button>
         <Button type="submit" variant="contained" disabled={submitting}>
-          {submitting ? 'Kaydediliyor…' : 'Kaydet'}
+          {submitting ? t.common.saving : t.common.save}
         </Button>
       </Stack>
     </Stack>
@@ -220,6 +247,7 @@ type LoadState =
   | { status: 'loaded'; artwork: Artwork }
 
 function EditArtwork({ id }: { id: number }) {
+  const { t } = useI18n()
   const [state, setState] = useState<LoadState>(
     Number.isInteger(id) ? { status: 'loading' } : { status: 'notFound' },
   )
@@ -233,8 +261,8 @@ function EditArtwork({ id }: { id: number }) {
   }, [id])
 
   if (state.status === 'loading') return <Loading />
-  if (state.status === 'error') return <Alert severity="error">Eser yüklenemedi. Lütfen tekrar deneyin.</Alert>
-  if (state.status === 'notFound') return <Alert severity="warning">Bu eser bulunamadı.</Alert>
+  if (state.status === 'error') return <Alert severity="error">{t.artworkForm.loadError}</Alert>
+  if (state.status === 'notFound') return <Alert severity="warning">{t.artwork.notFound}</Alert>
 
   return (
     <Stack spacing={5}>

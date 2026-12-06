@@ -21,22 +21,25 @@ import TableHead from '@mui/material/TableHead'
 import TablePagination from '@mui/material/TablePagination'
 import TableRow from '@mui/material/TableRow'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router'
 import { deleteArtwork, getArtworks, type Artwork } from '../../api/artworks.ts'
 import { ApiError } from '../../api/client.ts'
 import ArtworkImage from '../../components/ArtworkImage.tsx'
 import Loading from '../../components/Loading.tsx'
+import { useI18n } from '../../i18n/index.ts'
+import { Link } from '../../i18n/navigation.tsx'
+import type { Messages } from '../../i18n/tr.ts'
 import { priceSummary } from '../../utils/variant.ts'
 
-function describeVariants(artwork: Artwork) {
+function describeVariants(artwork: Artwork, t: Messages) {
   const parts: string[] = []
-  if (artwork.variants.some((variant) => variant.type === 'Original')) parts.push('Orijinal')
+  if (artwork.variants.some((variant) => variant.type === 'Original')) parts.push(t.variantTypes.Original)
   const prints = artwork.variants.filter((variant) => variant.type === 'Print').length
-  if (prints > 0) parts.push(`${prints} baskı`)
+  if (prints > 0) parts.push(t.adminArtworks.prints(prints))
   return parts.join(', ')
 }
 
 function AdminArtworksPage() {
+  const { t, formatPrice } = useI18n()
   const [artworks, setArtworks] = useState<Artwork[] | null>(null)
   const [totalCount, setTotalCount] = useState(0)
   const [page, setPage] = useState(0) // TablePagination 0'dan, API 1'den sayar.
@@ -79,8 +82,8 @@ function AdminArtworksPage() {
     } catch (err) {
       setDeleteError(
         err instanceof ApiError && err.status === 409
-          ? `"${toDelete.title}" silinemedi: bu eserin siparişi var. Satışı durdurmak için stoğunu 0 yapabilirsiniz.`
-          : `"${toDelete.title}" silinemedi. Lütfen tekrar deneyin.`,
+          ? t.adminArtworks.deleteConflict(toDelete.title)
+          : t.adminArtworks.deleteFailed(toDelete.title),
       )
     }
     setDeleting(false)
@@ -91,7 +94,7 @@ function AdminArtworksPage() {
     <Stack spacing={2}>
       <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
         <Button component={Link} to="/admin/artworks/new" variant="contained" startIcon={<AddIcon />}>
-          Yeni eser
+          {t.adminArtworks.newArtwork}
         </Button>
       </Stack>
       {deleteError && (
@@ -100,21 +103,21 @@ function AdminArtworksPage() {
         </Alert>
       )}
       {loadError ? (
-        <Alert severity="error">Eserler yüklenemedi. Lütfen daha sonra tekrar deneyin.</Alert>
+        <Alert severity="error">{t.adminArtworks.loadError}</Alert>
       ) : !artworks ? (
         <Loading />
       ) : artworks.length === 0 ? (
-        <Typography color="text.secondary">Henüz eser eklenmedi.</Typography>
+        <Typography color="text.secondary">{t.adminArtworks.empty}</Typography>
       ) : (
         <TableContainer component={Paper} variant="outlined">
-          <Table size="small" aria-label="Eserler">
+          <Table size="small" aria-label={t.admin.artworks}>
             <TableHead>
               <TableRow>
-                <TableCell>Eser</TableCell>
-                <TableCell>Seçenekler</TableCell>
-                <TableCell align="right">Fiyat</TableCell>
-                <TableCell align="right">Toplam stok</TableCell>
-                <TableCell align="right">İşlem</TableCell>
+                <TableCell>{t.adminArtworks.artwork}</TableCell>
+                <TableCell>{t.adminArtworks.options}</TableCell>
+                <TableCell align="right">{t.common.price}</TableCell>
+                <TableCell align="right">{t.adminArtworks.totalStock}</TableCell>
+                <TableCell align="right">{t.common.actions}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -133,14 +136,14 @@ function AdminArtworksPage() {
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     {artwork.variants.length === 0 ? (
                       <Typography variant="body2" color="warning.main">
-                        Seçenek yok
+                        {t.adminArtworks.noOptions}
                       </Typography>
                     ) : (
-                      describeVariants(artwork)
+                      describeVariants(artwork, t)
                     )}
                   </TableCell>
                   <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
-                    {priceSummary(artwork) ?? '—'}
+                    {priceSummary(artwork, formatPrice) ?? '—'}
                   </TableCell>
                   <TableCell align="right">
                     {artwork.variants.reduce((sum, variant) => sum + variant.stock, 0)}
@@ -149,11 +152,11 @@ function AdminArtworksPage() {
                     <IconButton
                       component={Link}
                       to={`/admin/artworks/${artwork.id}/edit`}
-                      aria-label={`${artwork.title} eserini düzenle`}
+                      aria-label={t.adminArtworks.edit(artwork.title)}
                     >
                       <EditOutlinedIcon />
                     </IconButton>
-                    <IconButton aria-label={`${artwork.title} eserini sil`} onClick={() => setToDelete(artwork)}>
+                    <IconButton aria-label={t.adminArtworks.remove(artwork.title)} onClick={() => setToDelete(artwork)}>
                       <DeleteOutlineIcon />
                     </IconButton>
                   </TableCell>
@@ -172,22 +175,22 @@ function AdminArtworksPage() {
               setPage(0)
             }}
             rowsPerPageOptions={[10, 25, 50]}
-            labelRowsPerPage="Sayfa başına:"
-            labelDisplayedRows={({ from, to, count }) => `${from}–${to} / ${count}`}
+            labelRowsPerPage={t.common.rowsPerPage}
+            labelDisplayedRows={t.common.displayedRows}
           />
         </TableContainer>
       )}
       <Dialog open={toDelete !== null} onClose={() => !deleting && setToDelete(null)}>
-        <DialogTitle>Eser silinsin mi?</DialogTitle>
+        <DialogTitle>{t.adminArtworks.confirmTitle}</DialogTitle>
         <DialogContent>
-          <DialogContentText>"{toDelete?.title}" kalıcı olarak silinecek. Bu işlem geri alınamaz.</DialogContentText>
+          <DialogContentText>{toDelete && t.adminArtworks.confirmText(toDelete.title)}</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setToDelete(null)} disabled={deleting}>
-            Vazgeç
+            {t.common.cancel}
           </Button>
           <Button onClick={handleDelete} color="error" variant="contained" disabled={deleting}>
-            {deleting ? 'Siliniyor…' : 'Sil'}
+            {deleting ? t.common.deleting : t.common.delete}
           </Button>
         </DialogActions>
       </Dialog>

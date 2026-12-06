@@ -3,17 +3,18 @@ import { HubConnectionBuilder, LogLevel } from '@microsoft/signalr'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Snackbar from '@mui/material/Snackbar'
-import { Link } from 'react-router'
 import { loadSession } from '../auth/storage.ts'
-import { formatPrice } from '../utils/format.ts'
+import { useI18n } from '../i18n/index.ts'
+import { Link } from '../i18n/navigation.tsx'
 
 export const ADMIN_ORDERS_CHANGED = 'admin:orders-changed'
 
 type OrderNotification = { orderId: number; customerName: string; totalPrice: number; itemCount: number }
-type Message = { key: number; text: string; severity: 'info' | 'warning' }
+type Message = { key: number; kind: 'created' | 'cancelled'; order: OrderNotification }
 
 // Yalnızca admin oturumunda bağlanır; yeni ya da iptal edilen siparişte bildirim gösterir.
 function AdminNotifications() {
+  const { t, formatPrice } = useI18n()
   const [message, setMessage] = useState<Message | null>(null)
 
   useEffect(() => {
@@ -23,16 +24,12 @@ function AdminNotifications() {
       .configureLogging(LogLevel.None)
       .build()
 
-    const show = (text: string, severity: Message['severity']) => {
-      setMessage({ key: Date.now(), text, severity })
+    const show = (kind: Message['kind'], order: OrderNotification) => {
+      setMessage({ key: Date.now(), kind, order })
       window.dispatchEvent(new Event(ADMIN_ORDERS_CHANGED))
     }
-    connection.on('OrderCreated', (n: OrderNotification) =>
-      show(`Yeni sipariş #${n.orderId} — ${n.customerName}, ${formatPrice(n.totalPrice)}`, 'info'),
-    )
-    connection.on('OrderCancelled', (n: OrderNotification) =>
-      show(`Sipariş #${n.orderId} müşteri tarafından iptal edildi`, 'warning'),
-    )
+    connection.on('OrderCreated', (n: OrderNotification) => show('created', n))
+    connection.on('OrderCancelled', (n: OrderNotification) => show('cancelled', n))
 
     // Bağlantı kurulamazsa site çalışmaya devam eder; yalnızca anlık bildirim gelmez.
     connection.start().catch(() => {})
@@ -50,16 +47,19 @@ function AdminNotifications() {
       anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
     >
       <Alert
-        severity={message?.severity ?? 'info'}
+        severity={message?.kind === 'cancelled' ? 'warning' : 'info'}
         variant="filled"
         onClose={() => setMessage(null)}
         action={
           <Button component={Link} to="/admin/orders" color="inherit" size="small" onClick={() => setMessage(null)}>
-            Görüntüle
+            {t.admin.view}
           </Button>
         }
       >
-        {message?.text}
+        {message &&
+          (message.kind === 'created'
+            ? t.admin.notifyCreated(message.order.orderId, message.order.customerName, formatPrice(message.order.totalPrice))
+            : t.admin.notifyCancelled(message.order.orderId))}
       </Alert>
     </Snackbar>
   )

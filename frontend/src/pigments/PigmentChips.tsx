@@ -1,6 +1,6 @@
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
-import { Link } from 'react-router'
+import { Link } from '../i18n/navigation.tsx'
 import { isWhite, pigmentSlug } from './guide.ts'
 
 type Props = { codes: string[]; highlight?: string[]; size?: 'small' | 'medium' }
