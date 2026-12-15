@@ -284,7 +284,7 @@ const en = {
     title: 'Pigment Guide',
     metaTitle: 'Pigment Guide: watercolor equivalents | Watercolor Gallery',
     metaDescription:
-      'Find the equivalent of your instructor’s watercolor in your own brand by its pigment codes. Daniel Smith, Schmincke, Winsor & Newton, Mission Gold, White Nights and QoR.',
+      'Find the equivalent of your instructor’s watercolor in your own brand by its pigment codes. Daniel Smith, Schmincke, Winsor & Newton, Mission Gold, White Nights, QoR and Da Vinci.',
     intro:
       'When your instructor names a color by brand and name, the guide finds that paint’s pigment codes and shows its equivalent in your own brand. The same pigment code means the same colorant in every brand.',
     findMatch: 'Find an equivalent paint',

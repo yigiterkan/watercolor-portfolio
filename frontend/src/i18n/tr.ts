@@ -286,7 +286,7 @@ const tr = {
     title: 'Pigment Rehberi',
     metaTitle: 'Pigment Rehberi: suluboya karşılıkları | Suluboya Galerisi',
     metaDescription:
-      'Eğitmeninizin kullandığı suluboyanın kendi markanızdaki karşılığını pigment kodlarıyla bulun. Daniel Smith, Schmincke, Winsor & Newton, Mission Gold, White Nights ve QoR.',
+      'Eğitmeninizin kullandığı suluboyanın kendi markanızdaki karşılığını pigment kodlarıyla bulun. Daniel Smith, Schmincke, Winsor & Newton, Mission Gold, White Nights, QoR ve Da Vinci.',
     intro:
       'Eğitmeniniz bir rengi markası ve adıyla söylediğinde, o boyanın pigment kodlarını bulup kendi markanızdaki karşılığını gösterir. Aynı pigment kodu, farklı markalarda aynı boyar maddeyi ifade eder.',
     findMatch: 'Boya karşılığı bul',

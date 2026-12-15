@@ -45,7 +45,7 @@ Built with **React + TypeScript** on the frontend and **ASP.NET Core (.NET 10) +
 **Pigment guide** (`/pigments`)
 - An instructor names a paint by brand and colour name; the guide looks up its Colour Index pigment codes and shows the equivalent paints in the user's own brand: same pigment, same pigment mix, or similar
 - If the instructor's brand is not listed, the pigment code printed on the tube can be searched directly
-- 800+ paints from Daniel Smith, Schmincke, Winsor & Newton, Mijello Mission Gold, White Nights and QoR, each with its source and the date it was checked; whites and shimmer paints are left out
+- 900+ paints from Daniel Smith, Schmincke, Winsor & Newton, Mijello Mission Gold, White Nights, QoR and Da Vinci, each with its source and the date it was checked; whites and shimmer paints are left out
 - Pigment pages are pre-rendered at build time for search engines
 
 **Admin**

@@ -1,6 +1,7 @@
 {
   "notes": [
-    "nameEn: Daniel Smith tablosundaki yaygın ad, yoksa QoR PDF'indeki kimyasal ad."
+    "nameEn: Daniel Smith tablosundaki yaygın ad, yoksa QoR PDF'indeki kimyasal ad.",
+    "Da Vinci ile eklenen kodlarda (PB15:4, PB33, PR88, PY74) yaygın pigment adı kullanıldı."
   ],
   "pigments": [
     {
@@ -37,6 +38,10 @@
       "chemicalName": "Copper Phthalocyanine"
     },
     {
+      "code": "PB15:4",
+      "nameEn": "Phthalocyanine Blue"
+    },
+    {
       "code": "PB15:6",
       "nameEn": "Phthalocyanine Blue"
     },
@@ -58,6 +63,10 @@
       "code": "PB29",
       "nameEn": "Ultramarine Blue",
       "chemicalName": "Polysulfide of Sodium Alumino-Silicate"
+    },
+    {
+      "code": "PB33",
+      "nameEn": "Manganese Blue"
     },
     {
       "code": "PB35",
@@ -246,6 +255,10 @@
     {
       "code": "PR83:1",
       "nameEn": null
+    },
+    {
+      "code": "PR88",
+      "nameEn": "Thioindigo Violet"
     },
     {
       "code": "PR101",
@@ -489,6 +502,10 @@
     {
       "code": "PY65",
       "nameEn": "Arylide Yellow RN"
+    },
+    {
+      "code": "PY74",
+      "nameEn": "Arylide Yellow 5GX"
     },
     {
       "code": "PY83",

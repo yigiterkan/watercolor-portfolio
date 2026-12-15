@@ -19,7 +19,7 @@ public class PigmentDataTests
         var (pigments, brands) = await PigmentImporter.LoadAsync(DataDirectory);
 
         Assert.Empty(PigmentImporter.Validate(pigments, brands));
-        Assert.Equal(6, brands.Count);
+        Assert.Equal(7, brands.Count);
         Assert.All(brands, b => Assert.NotEmpty(b.Paints));
     }
 
@@ -27,6 +27,7 @@ public class PigmentDataTests
     [InlineData("mijello", "W519", "PR122")]
     [InlineData("mijello", "W572", "PR179")]
     [InlineData("winsor-newton", "permanent-rose", "PV19")]
+    [InlineData("da-vinci", "251", "PBk6")]
     public async Task Confirmed_corrections_and_key_examples_stay_in_the_data(string brand, string code, string pigment)
     {
         var (_, brands) = await PigmentImporter.LoadAsync(DataDirectory);
